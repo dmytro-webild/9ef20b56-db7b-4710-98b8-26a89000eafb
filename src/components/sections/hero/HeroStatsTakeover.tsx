@@ -58,7 +58,7 @@ const DEFAULT_PRODUCTS: HeroProductItem[] = [
   {
     title: "Tiarre Hawaii Flower Dress",
     price: "$89.00",
-    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163&_wi=1",
     imageAlt: "Tiarre Hawaii Flower Pattern Dress",
     href: "/product/tiarre-hawaii-flower-pattern-dress",
     badge: "BESTSELLER",
@@ -74,7 +74,7 @@ const DEFAULT_PRODUCTS: HeroProductItem[] = [
   {
     title: "Tiarre Hawaii Ombre Dress",
     price: "$129.00",
-    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401&_wi=1",
     imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress",
     href: "/product/tiarre-hawaii-ombre-pink-white-beige",
     badge: "POPULAR",
