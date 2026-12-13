@@ -79,29 +79,29 @@ export default function HomePage() {
               title: "Tiarre Hawaii One Size Flower Pattern Dress",
               description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette.",
               meta: "$89.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
-              imageAlt: "Tiarre Hawaii One Size Flower Pattern Dress"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-asian-woman-yellow-summer-dress-stands-with-plumeria-thai-flower-hair-round-earrings_343596-2106.jpg",
+              imageAlt: "Portrait of asian woman in yellow summer dress stands with plumeria thai flower in hair and round earrings"
             },
             {
               title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
               description: "Tiarre Hawaii mini dress with soft ombre tie-dye colors.",
               meta: "$89.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
-              imageAlt: "Hombre Tye Dye mini One size Tiarre Hawaii"
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-shot-graceful-girl-relaxing-sunny-day-stylish-short-haired-lady-white-dress-dancing-street_197531-9453.jpg",
+              imageAlt: "Outdoor shot of graceful girl relaxing in sunny day. Stylish short-haired lady in white dress dancing on the street."
             },
             {
               title: "Black and White Set",
               description: "Flower pattern black and white matching top and bottom set (Small, Medium, Large).",
               meta: "$65.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg",
               imageAlt: "Flower pattern black and white set"
             },
             {
               title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
               description: "Tiarre Hawaii one size dress featuring a gradient of pink, white, and beige tones.",
               meta: "$129.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
-              imageAlt: "Tiarre Hawaii One Size Ombre pink, white and beige"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-pretty-caucasian-romantic-woman-alone-summer-cute-dress-vacation-luxury-villa_343596-460.jpg",
+              imageAlt: "Young pretty caucasian romantic woman alone in summer cute dress on vacation at luxury villa"
             },
             {
               title: "Jelly Sandals - Black and Nude Colors",
@@ -131,20 +131,20 @@ export default function HomePage() {
               imageAlt: "Jatem Boutique clothing storefront display"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
-              imageAlt: "Tiarre Hawaii Flower Pattern Dress"
+              imageSrc: "https://img.b2bpic.net/free-photo/view-hawaiian-shirts-with-floral-print-hangers-sunglasses_23-2149366090.jpg",
+              imageAlt: "View of hawaiian shirts with floral print on hangers and sunglasses"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
-              imageAlt: "Hombre Tye Dye mini dress"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-flowered-dress_23-2148135607.jpg",
+              imageAlt: "Young woman in flowered dress"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg",
               imageAlt: "Black and white set"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
-              imageAlt: "Tiarre Hawaii Ombre dress"
+              imageSrc: "https://img.b2bpic.net/free-photo/fashion-portrait-young-elegant-woman_1328-2651.jpg",
+              imageAlt: "Fashion portrait of young elegant woman"
             },
             {
               imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
