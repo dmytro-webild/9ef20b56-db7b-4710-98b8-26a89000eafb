@@ -29,7 +29,6 @@ const wrap = (value: number, n: number) => {
 const ArcCard = ({ item, index, count, position }: { item: Photo; index: number; count: number; position: MotionValue<number> }) => {
   const offset = useTransform(position, (p) => wrap(index - p, count));
   const transform = useTransform(offset, (d) => `translate(-50%, -50%) rotate(${d * STEP}deg) translateY(calc(var(--arc-r) * -1)) scale(${1 - 0.32 * Math.min(1, Math.abs(d))})`);
-  const filter = useTransform(offset, (d) => `grayscale(${Math.min(1, Math.abs(d))})`);
   const opacity = useTransform(offset, (d) => Math.max(0, Math.min(1, 2 - Math.abs(d))));
   const zIndex = useTransform(offset, (d) => Math.round(10 - Math.abs(d) * 2));
 
@@ -41,7 +40,6 @@ const ArcCard = ({ item, index, count, position }: { item: Photo; index: number;
         loading="lazy"
         decoding="async"
         draggable={false}
-        style={{ filter }}
         className="size-full select-none object-cover"
       />
     </motion.div>
