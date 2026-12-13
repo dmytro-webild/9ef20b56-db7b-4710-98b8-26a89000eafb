@@ -203,10 +203,10 @@ export const productsData: Product[] = [
       "No expiration date",
       "Physical card available for in-store pickup or gift presentation"
     ],
-    imageSrc: "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
     imageAlt: "Jatem Store Gift Card",
     additionalImages: [
-      "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267"
+      "https://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267"
     ],
     meta: "From $25.00",
     href: "/product/jatem-store-gift-card"

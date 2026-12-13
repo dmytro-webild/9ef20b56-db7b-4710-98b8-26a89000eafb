@@ -37,12 +37,25 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
           <ul className="flex flex-col">
             {items.map((item, index) => {
               const body = (
-                <div className="flex flex-col gap-[0.5rem] pb-[1rem] pt-[clamp(1.5rem,2.5vw,2rem)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
-                  <div className="flex min-w-0 flex-col gap-[0.375rem]">
-                    <h3 className="text-[length:var(--text-h3)] leading-[1.15]">{preventWidows(item.title)}</h3>
-                    {item.description && <p className="text-[length:var(--text-small)] leading-[1.4]">{preventWidows(item.description)}</p>}
+                <div className="group flex flex-col gap-4 pb-[1.25rem] pt-[clamp(1.25rem,2.5vw,1.75rem)] sm:flex-row sm:items-center sm:justify-between sm:gap-[var(--gap)]">
+                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                    {item.imageSrc && (
+                      <div className="relative size-16 sm:size-20 lg:size-24 shrink-0 overflow-hidden rounded-[var(--radius-image)] border border-deep-foreground/20 bg-card/20 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:border-accent">
+                        <Media
+                          src={item.imageSrc}
+                          alt={item.imageAlt || item.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="flex min-w-0 flex-col gap-[0.375rem]">
+                      <h3 className="text-[length:var(--text-h3)] leading-[1.15]">{preventWidows(item.title)}</h3>
+                      {item.description && <p className="text-[length:var(--text-small)] leading-[1.4] opacity-80">{preventWidows(item.description)}</p>}
+                    </div>
                   </div>
-                  {item.meta && <p className="shrink-0 whitespace-nowrap text-[length:var(--text-small)] leading-[1.4] tabular-nums">{item.meta}</p>}
+                  {item.meta && <p className="shrink-0 whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.4] tabular-nums text-accent sm:text-right">{item.meta}</p>}
                 </div>
               );
               return (
