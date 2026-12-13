@@ -7,41 +7,54 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="ink" data-card="plain" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarYellowTile
-          brand="JATEM"
+          brand="JATEM BOUTIQUE"
+          logoSrc="https://jatemclothing.com/cdn/shop/files/JatemLogoPNG_540x.png?v=1613695260"
           navItems={[
             {
               name: "Home",
               href: "#home"
             },
             {
-              name: "Philosophy",
-              href: "#statement-highlight-quote-1"
+              name: "About Us",
+              href: "#about"
             },
             {
-              name: "Staples",
-              href: "#services"
+              name: "Products",
+              href: "#products"
             },
             {
-              name: "Series",
+              name: "Gallery",
               href: "#gallery"
             },
             {
-              name: "Access",
+              name: "Location",
               href: "#pricing-line-columns"
+            },
+            {
+              name: "Reviews",
+              href: "#testimonial-highlight-skip"
+            },
+            {
+              name: "FAQ",
+              href: "#faq-highlight-rows"
             }
           ]}
           cta={{
-            text: "Early Access »",
-            href: "#pricing-line-columns"
+            text: "Get Directions »",
+            href: "https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
           }}
           socials={[
             {
               text: "Instagram",
-              href: "#"
+              href: "https://instagram.com/jatemboutique"
             },
             {
-              text: "YouTube",
-              href: "#"
+              text: "Facebook",
+              href: "https://facebook.com/jatemboutique"
+            },
+            {
+              text: "Pinterest",
+              href: "https://pinterest.com/jatemboutique"
             }
           ]}
         />
@@ -51,69 +64,78 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterColumnLines
-          brand="JATEM"
+          brand="JATEM BOUTIQUE"
+          logoSrc="https://jatemclothing.com/cdn/shop/files/JatemLogoPNG_540x.png?v=1613695260"
           columns={[
             {
-              title: "Explore",
+              title: "Store Location & Hours",
               links: [
                 {
-                  text: "Home",
-                  href: "#home"
+                  text: "6240 Coral Ridge Drive #108, Coral Springs, FL 33076",
+                  href: "https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
                 },
                 {
-                  text: "Philosophy",
-                  href: "#statement-highlight-quote-1"
-                },
-                {
-                  text: "Staples",
-                  href: "#services"
-                },
-                {
-                  text: "Vanguard Series",
-                  href: "#gallery"
-                },
-                {
-                  text: "Tiered Access",
+                  text: "Mon - Fri: 10:00 AM - 8:00 PM",
                   href: "#pricing-line-columns"
                 },
                 {
-                  text: "FAQ",
-                  href: "#faq-highlight-rows"
+                  text: "Saturday: 10:00 AM - 8:00 PM",
+                  href: "#pricing-line-columns"
+                },
+                {
+                  text: "Sunday: 11:00 AM - 5:00 PM",
+                  href: "#pricing-line-columns"
                 }
               ]
             },
             {
-              title: "Socials",
+              title: "Contact & Support",
               links: [
                 {
-                  text: "Instagram",
-                  href: "#"
+                  text: "Phone: 954.755.7375",
+                  href: "tel:9547557375"
                 },
                 {
-                  text: "Lookbook Archive",
-                  href: "#"
+                  text: "Email: jatemboutique@yahoo.com",
+                  href: "mailto:jatemboutique@yahoo.com"
+                },
+                {
+                  text: "Click for Google Maps Directions",
+                  href: "https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
                 }
               ]
             },
             {
-              title: "Contact",
+              title: "Follow Us",
               links: [
                 {
-                  text: "care@jatemclothing.com",
-                  href: "mailto:care@jatemclothing.com"
+                  text: "Instagram @JatemFashion",
+                  href: "https://instagram.com/jatemboutique"
                 },
                 {
-                  text: "452 Broome St, New York, NY 10013",
-                  href: "#"
+                  text: "Facebook @jatemboutique",
+                  href: "https://facebook.com/jatemboutique"
+                },
+                {
+                  text: "Twitter @jatemboutique",
+                  href: "https://twitter.com/jatemboutique"
+                },
+                {
+                  text: "Pinterest @jatemboutique",
+                  href: "https://pinterest.com/jatemboutique"
                 }
               ]
             }
           ]}
           credit={{
-            text: "© 2026 JATEM. All rights reserved.",
+            text: "© 2026 Jatem Boutique. All rights reserved.",
             href: "#home"
           }}
           legalLinks={[
+            {
+              text: "Refund Policy",
+              href: "#"
+            },
             {
               text: "Privacy Policy",
               href: "#"
