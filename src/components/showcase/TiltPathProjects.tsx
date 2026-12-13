@@ -4,6 +4,7 @@ import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import { preventWidows } from "@/utils/textUtils";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { triggerStripeBuyNow } from "@/utils/stripeCheckout";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -168,8 +169,8 @@ const TiltPathProjects = ({
                     />
                   </div>
                   {(displayTitle || item.description || item.meta) && (
-                    <div className="flex flex-col gap-1 p-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6 lg:p-5">
-                      <div>
+                    <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-5">
+                      <div className="flex-1 min-w-0">
                         {displayTitle && (
                           <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.15] text-foreground">
                             {preventWidows(displayTitle)}
@@ -181,11 +182,30 @@ const TiltPathProjects = ({
                           </p>
                         )}
                       </div>
-                      {item.meta && (
-                        <p className="shrink-0 text-[length:var(--text-small)] text-muted-foreground">
-                          {item.meta}
-                        </p>
-                      )}
+                      <div className="flex items-center gap-3 shrink-0 self-start lg:self-center">
+                        {item.meta && (
+                          <p className="text-[length:var(--text-small)] font-bold text-accent">
+                            {item.meta}
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            triggerStripeBuyNow({
+                              title: displayTitle || "Boutique Showcase Item",
+                              price: item.meta || "$89.00",
+                              imageSrc: item.imageSrc,
+                              category: "Showcase Collection",
+                              description: item.description,
+                            });
+                          }}
+                          className="btn-primary text-xs py-1.5 px-3.5 shadow-md"
+                        >
+                          Buy It Now
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
