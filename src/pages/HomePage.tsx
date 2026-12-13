@@ -64,7 +64,7 @@ export default function HomePage() {
               imageAlt: "Jatem Boutique Women's Fashion Store Coral Springs FL"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286&_wi=1",
               imageAlt: "Jatem Boutique clothing display"
             }
           ]}
@@ -107,7 +107,7 @@ export default function HomePage() {
               title: "Jelly Sandals - Black and Nude Colors",
               description: "Chic waterproof jelly sandals detailed with pyramid gold studs, available in black and nude.",
               meta: "$29.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694",
+              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=1",
               imageAlt: "Jelly Sandals Gold Studs in Black and Nude"
             },
             {
@@ -121,7 +121,7 @@ export default function HomePage() {
               title: "Evening Wear & Formal Dresses",
               description: "Glamorous evening dresses, cocktail gowns, and special holiday event attire.",
               meta: "In-Store & Online",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286&_wi=2",
               imageAlt: "Evening Wear & Formal Dresses Collection"
             },
             {
@@ -164,7 +164,7 @@ export default function HomePage() {
               imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694",
+              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=2",
               imageAlt: "Jelly Sandals Gold Studs Black and Nude"
             },
             {
