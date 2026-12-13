@@ -179,8 +179,8 @@ export default function HomePage() {
               description: "The ideal gift for brick and mortar store shopping at our Coral Springs, FL retail location.",
               meta: "From $25.00",
               href: "/product/jatem-store-gift-card",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
-              imageAlt: "Jatem Gift Card for Brick and Mortar Store Only"
+              imageSrc: "https://img.b2bpic.net/free-photo/party-girl-with-party-cap-holding-card-shopping-bags-pink_179666-4967.jpg",
+              imageAlt: "party girl with party cap holding card and shopping bags on pink"
             }
           ]}
           viewText="Explore"
