@@ -179,8 +179,8 @@ export default function HomePage() {
               description: "The ideal gift for brick and mortar store shopping at our Coral Springs, FL retail location.",
               meta: "From $25.00",
               href: "/product/jatem-store-gift-card",
-              imageSrc: "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
-              imageAlt: "Jatem Gift Card for Brick and Mortar Store Only"
+              imageSrc: "https://img.b2bpic.net/free-photo/party-girl-with-party-cap-holding-card-shopping-bags-pink_179666-4967.jpg",
+              imageAlt: "party girl with party cap holding card and shopping bags on pink"
             }
           ]}
           viewText="Explore"
@@ -252,6 +252,8 @@ export default function HomePage() {
               name: "Coral Springs Boutique",
               price: "Visit Us",
               description: "Spoil yourself or get that special someone a unique gift in our Coral Springs retail store.",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageAlt: "Coral Springs Boutique store display",
               features: [
                 "6240 Coral Ridge Drive #108, Coral Springs, FL 33076",
                 "Support Phone: 954.755.7375",
@@ -268,6 +270,8 @@ export default function HomePage() {
               name: "Newsletter Subscriber",
               price: "15% OFF",
               description: "Subscribe to our newsletter and get 15% OFF your first online purchase plus VIP event invites.",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
+              imageAlt: "Exclusive discount on clothing collection",
               features: [
                 "15% OFF discount on first online store purchase",
                 "Weekly updates on brand new clothing arrivals",

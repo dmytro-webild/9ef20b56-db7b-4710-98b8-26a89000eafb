@@ -5,6 +5,7 @@ import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import { preventWidows } from "@/utils/textUtils";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,6 +17,8 @@ type Plan = {
   features: string[];
   cta: { text: string; href: string };
   featured?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 type PricingLineColumnsProps = {
@@ -72,7 +75,14 @@ const PricingLineColumns = ({ title, items, ariaLabel, className }: PricingLineC
                 className={cn("absolute inset-x-0 -top-px origin-left", plan.featured ? "h-1 bg-accent" : "h-px bg-foreground/40")}
               />
               <div className="flex items-start justify-between gap-4">
-                <h3 className="min-w-0 text-[length:var(--text-h3)] leading-[1.1]">{preventWidows(plan.name)}</h3>
+                <div className="flex items-center gap-3 min-w-0">
+                  {plan.imageSrc && (
+                    <div className="relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-card shadow-sm">
+                      <Media src={plan.imageSrc} alt={plan.imageAlt || plan.name} className="size-full object-cover" />
+                    </div>
+                  )}
+                  <h3 className="min-w-0 text-[length:var(--text-h3)] leading-[1.1]">{preventWidows(plan.name)}</h3>
+                </div>
                 {plan.featured && (
                   <div aria-hidden="true" className="mt-[0.2em] grid size-[0.9rem] shrink-0 grid-cols-2 grid-rows-2">
                     <div className="bg-accent" />
