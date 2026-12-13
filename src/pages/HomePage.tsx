@@ -79,6 +79,7 @@ export default function HomePage() {
               title: "Tiarre Hawaii One Size Flower Pattern Dress",
               description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette in vibrant floral print.",
               meta: "$89.00",
+              href: "/product/tiarre-hawaii-flower-pattern-dress",
               imageSrc: "https://img.b2bpic.net/free-vector/watercolor-hawaiian-shirt-pattern-design_23-2149504064.jpg",
               imageAlt: "Watercolor hawaiian shirt pattern design"
             },
@@ -86,6 +87,7 @@ export default function HomePage() {
               title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
               description: "Signature Tiarre Hawaii mini dress crafted with soft ombre tie-dye coloring.",
               meta: "$89.00",
+              href: "/product/hombre-tye-dye-mini-tiarre-hawaii",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Hombre Tye Dye Mini One Size Tiarre Hawaii"
             },
@@ -93,6 +95,7 @@ export default function HomePage() {
               title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
               description: "Elegant full-length Tiarre Hawaii dress featuring a gradient of soft pink, white, and beige tones.",
               meta: "$129.00",
+              href: "/product/tiarre-hawaii-ombre-pink-white-beige",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Tiarre Hawaii One Size Ombre Pink, White & Beige Dress"
             },
@@ -100,6 +103,7 @@ export default function HomePage() {
               title: "Black and White Flower Pattern Set",
               description: "Flowered pattern black and white matching top and bottom set (Small, Medium, Large).",
               meta: "$65.00",
+              href: "/product/black-and-white-flower-pattern-set",
               imageSrc: "https://img.b2bpic.net/free-vector/collection-simple-pattern-vectors-illustration_53876-61847.jpg",
               imageAlt: "Collection of simple pattern vectors illustration"
             },
@@ -107,6 +111,7 @@ export default function HomePage() {
               title: "Jelly Sandals - Black and Nude Colors",
               description: "Chic waterproof jelly sandals detailed with pyramid gold studs, available in black and nude.",
               meta: "$29.00",
+              href: "/product/jelly-sandals-black-and-nude",
               imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=1",
               imageAlt: "Jelly Sandals Gold Studs in Black and Nude"
             },
@@ -114,6 +119,7 @@ export default function HomePage() {
               title: "Casual Wear & Everyday Essentials",
               description: "Weekly arrivals of casual tops, shorts, jeans, laid-back dresses, and comfortable daywear.",
               meta: "New Arrivals Weekly",
+              href: "/product/casual-wear-everyday-essentials",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849",
               imageAlt: "Casual Wear & Tops Collection"
             },
@@ -121,6 +127,7 @@ export default function HomePage() {
               title: "Evening Wear & Formal Dresses",
               description: "Glamorous evening dresses, cocktail gowns, and special holiday event attire.",
               meta: "In-Store & Online",
+              href: "/product/evening-wear-formal-dresses",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286&_wi=2",
               imageAlt: "Evening Wear & Formal Dresses Collection"
             },
@@ -128,6 +135,7 @@ export default function HomePage() {
               title: "Handbags, Purses & Clutches",
               description: "Trendy handbags, woven totes, chic clutches, and stylish purses to complete any look.",
               meta: "Boutique Exclusive",
+              href: "/product/handbags-purses-clutches",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
               imageAlt: "Handbags & Accessories Collection"
             },
@@ -135,6 +143,7 @@ export default function HomePage() {
               title: "Jatem Store Gift Card",
               description: "The ideal gift for brick and mortar store shopping at our Coral Springs, FL retail location.",
               meta: "From $25.00",
+              href: "/product/jatem-store-gift-card",
               imageSrc: "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
               imageAlt: "Jatem Gift Card for Brick and Mortar Store Only"
             }
@@ -148,26 +157,50 @@ export default function HomePage() {
           title="Boutique Designs Showcase"
           items={[
             {
+              title: "Colorful Watercolor Tropical Pattern Design",
+              description: "Vibrant watercolor tropical floral motif on luxury resort fabric.",
+              meta: "$95.00",
+              href: "/product/colorful-watercolor-tropical-pattern",
               imageSrc: "https://img.b2bpic.net/free-vector/colorful-watercolor-tropical-pattern_23-2147886786.jpg",
               imageAlt: "Colorful watercolor tropical pattern"
             },
             {
+              title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
+              description: "Signature Tiarre Hawaii mini dress with soft ombre tie-dye.",
+              meta: "$89.00",
+              href: "/product/hombre-tye-dye-mini-tiarre-hawaii",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Hombre Tye Dye Mini Tiarre Hawaii"
             },
             {
+              title: "Black and White Flower Pattern Set",
+              description: "Flowered pattern black and white matching top & bottom set.",
+              meta: "$65.00",
+              href: "/product/black-and-white-flower-pattern-set",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Black and White Matching Set"
             },
             {
+              title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
+              description: "Elegant full-length Tiarre Hawaii dress in soft gradient tones.",
+              meta: "$129.00",
+              href: "/product/tiarre-hawaii-ombre-pink-white-beige",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress"
             },
             {
+              title: "Jelly Sandals - Black and Nude Colors",
+              description: "Chic waterproof jelly sandals with pyramid gold studs.",
+              meta: "$29.00",
+              href: "/product/jelly-sandals-black-and-nude",
               imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=2",
               imageAlt: "Jelly Sandals Gold Studs Black and Nude"
             },
             {
+              title: "Jatem Boutique Coral Springs Store Display",
+              description: "Our Coral Springs boutique retail store and display.",
+              meta: "Visit In-Store",
+              href: "/product/jatem-boutique-coral-springs-store-display",
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=2",
               imageAlt: "Jatem Boutique Coral Springs Store Display"
             }

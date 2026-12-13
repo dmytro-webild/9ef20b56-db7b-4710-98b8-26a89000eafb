@@ -12,31 +12,31 @@ export default function Layout() {
           navItems={[
             {
               name: "Home",
-              href: "#home"
+              href: "/#home"
             },
             {
               name: "About Us",
-              href: "#about"
+              href: "/#about"
             },
             {
               name: "Products",
-              href: "#products"
+              href: "/#products"
             },
             {
               name: "Gallery",
-              href: "#gallery"
+              href: "/#gallery"
             },
             {
               name: "Location",
-              href: "#pricing-line-columns"
+              href: "/#pricing-line-columns"
             },
             {
               name: "Reviews",
-              href: "#testimonial-highlight-skip"
+              href: "/#testimonial-highlight-skip"
             },
             {
               name: "FAQ",
-              href: "#faq-highlight-rows"
+              href: "/#faq-highlight-rows"
             }
           ]}
           cta={{
@@ -76,15 +76,15 @@ export default function Layout() {
                 },
                 {
                   text: "Mon - Fri: 10:00 AM - 8:00 PM",
-                  href: "#pricing-line-columns"
+                  href: "/#pricing-line-columns"
                 },
                 {
                   text: "Saturday: 10:00 AM - 8:00 PM",
-                  href: "#pricing-line-columns"
+                  href: "/#pricing-line-columns"
                 },
                 {
                   text: "Sunday: 11:00 AM - 5:00 PM",
-                  href: "#pricing-line-columns"
+                  href: "/#pricing-line-columns"
                 }
               ]
             },
@@ -129,20 +129,20 @@ export default function Layout() {
           ]}
           credit={{
             text: "© 2026 Jatem Boutique. All rights reserved.",
-            href: "#home"
+            href: "/#home"
           }}
           legalLinks={[
             {
               text: "Refund Policy",
-              href: "#"
+              href: "/#products"
             },
             {
               text: "Privacy Policy",
-              href: "#"
+              href: "/#products"
             },
             {
               text: "Terms of Service",
-              href: "#"
+              href: "/#products"
             }
           ]}
         />
