@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
 import Media from "@/components/kit/Media";
+import { triggerStripeBuyNow } from "@/utils/stripeCheckout";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -439,18 +440,36 @@ const HeroStatsTakeover = ({
 
                         {/* Card Bottom Details */}
                         <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <p className="font-[family-name:var(--font-heading)] text-base uppercase text-foreground truncate drop-shadow-md">
                               {prod.title}
                             </p>
                             <p className="text-[11px] text-muted-foreground font-sans">Tap to view collection</p>
                           </div>
-                          <a
-                            href={prod.href}
-                            className="shrink-0 rounded-[var(--radius-button)] bg-accent px-3 py-1.5 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-colors shadow-lg"
-                          >
-                            Shop →
-                          </a>
+                          <div className="flex gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                triggerStripeBuyNow({
+                                  title: prod.title,
+                                  price: prod.price,
+                                  imageSrc: prod.imageSrc,
+                                  category: "Featured Item",
+                                });
+                              }}
+                              className="rounded-[var(--radius-button)] bg-accent px-2.5 py-1.5 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-all shadow-lg active:scale-95"
+                            >
+                              Buy It Now
+                            </button>
+                            <a
+                              href={prod.href}
+                              onClick={(e) => e.stopPropagation()}
+                              className="rounded-[var(--radius-button)] bg-card border border-border px-2 py-1.5 text-xs font-bold text-foreground hover:bg-muted transition-colors shadow-md"
+                            >
+                              Shop →
+                            </a>
+                          </div>
                         </div>
                       </div>
                     </motion.div>
@@ -598,14 +617,32 @@ const HeroStatsTakeover = ({
                             <p className="font-[family-name:var(--font-heading)] text-xl uppercase text-foreground drop-shadow-md truncate">
                               {prod.title}
                             </p>
-                            <p className="text-xs text-muted-foreground font-sans mt-0.5">Click card to switch item</p>
+                            <p className="text-xs text-muted-foreground font-sans mt-0.5">Tap to view collection</p>
                           </div>
-                          <a
-                            href={prod.href}
-                            className="shrink-0 rounded-[var(--radius-button)] bg-accent px-4 py-2 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-all shadow-xl hover:scale-105"
-                          >
-                            Explore →
-                          </a>
+                          <div className="flex gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                triggerStripeBuyNow({
+                                  title: prod.title,
+                                  price: prod.price,
+                                  imageSrc: prod.imageSrc,
+                                  category: "Featured Item",
+                                });
+                              }}
+                              className="rounded-[var(--radius-button)] bg-accent px-3.5 py-2 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-all shadow-xl hover:scale-105 active:scale-95"
+                            >
+                              Buy It Now
+                            </button>
+                            <a
+                              href={prod.href}
+                              onClick={(e) => e.stopPropagation()}
+                              className="rounded-[var(--radius-button)] bg-card border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-muted transition-colors shadow-lg"
+                            >
+                              Explore →
+                            </a>
+                          </div>
                         </div>
                       </div>
                     </motion.div>

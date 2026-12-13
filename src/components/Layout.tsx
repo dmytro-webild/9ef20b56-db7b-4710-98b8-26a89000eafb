@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
 import NavbarYellowTile from "@/components/navbars/NavbarYellowTile";
 import FooterColumnLines from "@/components/sections/footer/FooterColumnLines";
+import StripeCheckoutModal from "@/components/ui/StripeCheckoutModal";
 
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="ink" data-card="plain" data-pattern="none">
+      <StripeCheckoutModal />
       <header data-webild-section="Header">
         <NavbarYellowTile
           brand="JATEM BOUTIQUE"

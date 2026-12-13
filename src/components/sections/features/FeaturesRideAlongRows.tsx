@@ -7,6 +7,7 @@ import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import { preventWidows } from "@/utils/textUtils";
 import FilmPreviewLayers, { useFilmPreview } from "@/components/animation/FilmPreview";
 import Media from "@/components/kit/Media";
+import { triggerStripeBuyNow } from "@/utils/stripeCheckout";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -36,9 +37,21 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
         <div {...listProps} className="relative mt-[clamp(3rem,7vw,7.5rem)]">
           <ul className="flex flex-col">
             {items.map((item, index) => {
+              const handleBuyNowClick = (e: React.MouseEvent) => {
+                e.preventDefault();
+                e.stopPropagation();
+                triggerStripeBuyNow({
+                  title: item.title,
+                  price: item.meta || "$89.00",
+                  imageSrc: item.imageSrc,
+                  category: "Product Collection",
+                  description: item.description,
+                });
+              };
+
               const body = (
                 <div className="group flex flex-col gap-4 pb-[1.25rem] pt-[clamp(1.25rem,2.5vw,1.75rem)] sm:flex-row sm:items-center sm:justify-between sm:gap-[var(--gap)]">
-                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                  <div className="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
                     {item.imageSrc && (
                       <div className="relative size-16 sm:size-20 lg:size-24 shrink-0 overflow-hidden rounded-[var(--radius-image)] border border-deep-foreground/20 bg-card/20 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:border-accent">
                         <Media
@@ -55,7 +68,16 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
                       {item.description && <p className="text-[length:var(--text-small)] leading-[1.4] opacity-80">{preventWidows(item.description)}</p>}
                     </div>
                   </div>
-                  {item.meta && <p className="shrink-0 whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.4] tabular-nums text-accent sm:text-right">{item.meta}</p>}
+                  <div className="flex items-center gap-4 shrink-0 sm:justify-end">
+                    {item.meta && <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.4] tabular-nums text-accent">{item.meta}</p>}
+                    <button
+                      type="button"
+                      onClick={handleBuyNowClick}
+                      className="btn-primary text-xs py-1.5 px-3.5 shadow-md shrink-0"
+                    >
+                      Buy It Now
+                    </button>
+                  </div>
                 </div>
               );
               return (

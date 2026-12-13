@@ -6,6 +6,7 @@ import Media from "@/components/kit/Media";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import { preventWidows } from "@/utils/textUtils";
+import { useStripeCheckout } from "@/utils/stripeCheckout";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -14,6 +15,7 @@ export default function ProductDetailPage() {
   const product: Product | undefined = getProductById(slug || "");
   const [selectedImage, setSelectedImage] = useState<string>("");
   const reduce = useReducedMotion();
+  const { openCheckout } = useStripeCheckout();
 
   useEffect(() => {
     if (product) {
@@ -158,21 +160,30 @@ export default function ProductDetailPage() {
             )}
 
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row gap-4">
-              <a
-                href="https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary text-center justify-center flex-1"
+            <div className="pt-2 flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => openCheckout(product)}
+                className="btn-primary text-center justify-center w-full text-base py-3.5 shadow-xl hover:shadow-accent/20"
               >
-                <NickhoRollLabel text="Visit Store in Coral Springs" />
-              </a>
-              <a
-                href="tel:9547557375"
-                className="btn-secondary text-center justify-center flex-1"
-              >
-                <NickhoRollLabel text="Call Boutique: 954.755.7375" />
-              </a>
+                <NickhoRollLabel text={`Buy It Now • ${product.price}`} />
+              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary text-center justify-center flex-1"
+                >
+                  <NickhoRollLabel text="Visit Store in Coral Springs" />
+                </a>
+                <a
+                  href="tel:9547557375"
+                  className="btn-secondary text-center justify-center flex-1"
+                >
+                  <NickhoRollLabel text="Call Boutique: 954.755.7375" />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -198,32 +209,40 @@ export default function ProductDetailPage() {
                   transition={{ duration: 0.6, ease: EXPO, delay: index * 0.1 }}
                   className="h-full"
                 >
-                  <Link
-                    to={item.href}
-                    className="group flex flex-col h-full overflow-hidden rounded-[var(--radius-card)] border border-border/40 bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-accent"
-                  >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted/20">
+                  <div className="group flex flex-col h-full overflow-hidden rounded-[var(--radius-card)] border border-border/40 bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-accent">
+                    <Link to={item.href} className="relative aspect-[4/3] w-full overflow-hidden bg-muted/20">
                       <Media
                         src={item.imageSrc}
                         alt={item.imageAlt}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                    </div>
+                    </Link>
                     <div className="p-5 flex flex-col flex-grow gap-2">
                       <span className="text-[length:var(--text-small)] text-accent font-[family-name:var(--font-heading)] uppercase tracking-wider">
                         {item.category}
                       </span>
-                      <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-[1.2] group-hover:text-accent transition-colors">
-                        {preventWidows(item.title)}
-                      </h3>
+                      <Link to={item.href}>
+                        <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-[1.2] group-hover:text-accent transition-colors">
+                          {preventWidows(item.title)}
+                        </h3>
+                      </Link>
                       <p className="text-[length:var(--text-small)] text-muted-foreground line-clamp-2 leading-[1.4]">
                         {preventWidows(item.description)}
                       </p>
-                      <span className="mt-auto pt-3 text-[length:var(--text-body)] font-[family-name:var(--font-heading)] uppercase text-foreground">
-                        {item.price}
-                      </span>
+                      <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-border/40">
+                        <span className="text-[length:var(--text-body)] font-[family-name:var(--font-heading)] uppercase text-foreground font-bold">
+                          {item.price}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => openCheckout(item)}
+                          className="btn-primary text-xs py-1.5 px-3"
+                        >
+                          Buy It Now
+                        </button>
+                      </div>
                     </div>
-                  </Link>
+                  </div>
                 </motion.div>
               ))}
             </div>
