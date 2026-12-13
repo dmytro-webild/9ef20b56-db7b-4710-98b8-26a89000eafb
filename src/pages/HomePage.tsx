@@ -79,29 +79,29 @@ export default function HomePage() {
               title: "Tiarre Hawaii One Size Flower Pattern Dress",
               description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette in vibrant floral print.",
               meta: "$89.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
-              imageAlt: "Tiarre Hawaii One Size Flower Pattern Dress"
+              imageSrc: "https://img.b2bpic.net/free-vector/watercolor-hawaiian-shirt-pattern-design_23-2149504064.jpg",
+              imageAlt: "Watercolor hawaiian shirt pattern design"
             },
             {
               title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
               description: "Signature Tiarre Hawaii mini dress crafted with soft ombre tie-dye coloring.",
               meta: "$89.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Hombre Tye Dye Mini One Size Tiarre Hawaii"
             },
             {
               title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
               description: "Elegant full-length Tiarre Hawaii dress featuring a gradient of soft pink, white, and beige tones.",
               meta: "$129.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Tiarre Hawaii One Size Ombre Pink, White & Beige Dress"
             },
             {
               title: "Black and White Flower Pattern Set",
               description: "Flowered pattern black and white matching top and bottom set (Small, Medium, Large).",
               meta: "$65.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
-              imageAlt: "Black and White Flower Pattern Matching Set"
+              imageSrc: "https://img.b2bpic.net/free-vector/collection-simple-pattern-vectors-illustration_53876-61847.jpg",
+              imageAlt: "Collection of simple pattern vectors illustration"
             },
             {
               title: "Jelly Sandals - Black and Nude Colors",
@@ -148,19 +148,19 @@ export default function HomePage() {
           title="Boutique Designs Showcase"
           items={[
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
-              imageAlt: "Tiarre Hawaii Flower Pattern Dress"
+              imageSrc: "https://img.b2bpic.net/free-vector/colorful-watercolor-tropical-pattern_23-2147886786.jpg",
+              imageAlt: "Colorful watercolor tropical pattern"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Hombre Tye Dye Mini Tiarre Hawaii"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Black and White Matching Set"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
               imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress"
             },
             {
