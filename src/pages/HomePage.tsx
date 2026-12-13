@@ -12,8 +12,8 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
           title="WHAT MAKES YOU UNIQUE?"
-          badgeText="JATEM BOUTIQUE • EXCLUSIVE WOMEN'S COLLECTION"
-          description="Jatem Boutique is a women's clothing & accessories store in Coral Springs, FL and online. Discover casual and evening wear, dresses, sets, handbags, and accessories."
+          badgeText="JATEM BOUTIQUE • DIGITAL RUNWAY & LUXURY COLLECTION"
+          description="A digital runway where every detail reflects your brand. Discover refined aesthetics, timeless fashion, and a seamless shopping journey with exclusive casual and evening wear."
           products={[
             {
               title: "Tiarre Hawaii Flower Dress",
@@ -79,19 +79,19 @@ export default function HomePage() {
         <StatementHighlightQuote
           parts={[
             {
-              text: "Jatem stemmed from the French saying for 'Je t'aime' (I Love You) — "
+              text: "This is what a luxury fashion experience should feel like — not just a storefront, but a "
             },
             {
-              text: "demonstrating our deep love and passion for fashion.",
+              text: "digital runway where every detail reflects your brand.",
               highlight: true
             },
             {
-              text: "We provide a very homey, welcoming, and unique atmosphere where you can complete your entire outfit for casual or evening wear in any season."
+              text: " Refined aesthetics, timeless typography, cinematic motion, and a seamless shopping journey — because luxury is never explained, it's experienced."
             }
           ]}
           author={{
-            name: "Jatem Boutique Team",
-            role: "6240 Coral Ridge Drive #108, Coral Springs, FL"
+            name: "JATEM BOUTIQUE • DIGITAL RUNWAY",
+            role: "6240 Coral Ridge Drive #108, Coral Springs, FL & Online"
           }}
           photos={[
             {
