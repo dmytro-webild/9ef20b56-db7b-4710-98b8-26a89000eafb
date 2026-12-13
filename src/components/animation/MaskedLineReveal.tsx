@@ -108,6 +108,27 @@ const MaskedLineReveal = ({
         }
         spaceBefore = el.dataset.space === "true";
       });
+
+      for (let i = groups.length - 1; i >= 0; i--) {
+        const wordsInGroup = groups[i].trim().split(/\s+/);
+        if (wordsInGroup.length === 1 && groups.length > 1) {
+          if (i > 0) {
+            const prevWords = groups[i - 1].trim().split(/\s+/);
+            if (prevWords.length > 2) {
+              const lastWord = prevWords.pop();
+              groups[i - 1] = prevWords.join(" ");
+              groups[i] = `${lastWord} ${groups[i]}`;
+            } else {
+              groups[i - 1] = `${groups[i - 1]} ${groups[i]}`;
+              groups.splice(i, 1);
+            }
+          } else if (i < groups.length - 1) {
+            groups[i + 1] = `${groups[i]} ${groups[i + 1]}`;
+            groups.splice(i, 1);
+          }
+        }
+      }
+
       setMeasured((prev) => (prev && prev.join("\n") === groups.join("\n") ? prev : groups));
     };
     const schedule = () => {
@@ -178,7 +199,7 @@ const MaskedLineReveal = ({
         </div>
       )}
       {rows.map((row, i) => (
-        <div key={i} aria-hidden={separateLines ? undefined : true} className={cn("block overflow-hidden pb-[0.12em] -mb-[0.12em]", i > 0 && "indent-0")}>
+        <div key={i} aria-hidden={separateLines ? undefined : true} className={cn("block overflow-hidden py-[0.18em] -my-[0.18em]", i > 0 && "indent-0")}>
           <div
             className={cn("block", !lines && measured && "whitespace-nowrap")}
             style={{

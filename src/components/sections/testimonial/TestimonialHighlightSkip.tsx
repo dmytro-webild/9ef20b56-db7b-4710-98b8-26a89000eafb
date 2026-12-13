@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import CardWheelSlider, { type CardWheelSliderItem } from "@/components/animation/CardWheelSlider";
 import Media from "@/components/kit/Media";
+import { preventWidows } from "@/utils/textUtils";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -44,12 +45,12 @@ const TestimonialHighlightSkip = ({
       <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-[clamp(2.5rem,5vw,4.5rem)]">
         <MaskedLineReveal
           tag="h2"
-          text={title}
+          text={preventWidows(title)}
           from="110%"
           duration={0.6}
           stagger={0.04}
           ease={[0.16, 1, 0.3, 1]}
-          className="max-w-[20ch] text-balance text-center text-[length:var(--text-h1)] leading-[1.1] [overflow-wrap:anywhere]"
+          className="max-w-[32rem] text-balance text-center text-[length:var(--text-h1)] leading-[1.1]"
         />
 
         <div className="w-full">
@@ -75,11 +76,11 @@ const TestimonialHighlightSkip = ({
                     </div>
                   )}
                   <blockquote className="font-[family-name:var(--font-body)] text-[length:var(--text-body)] leading-relaxed text-muted-foreground text-pretty">
-                    "{item.quote}"
+                    "{preventWidows(item.quote)}"
                   </blockquote>
                   <div className="mt-auto flex flex-col gap-0.5 border-t border-border/40 pt-3">
                     <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase tracking-[var(--heading-tracking)] text-foreground">
-                      {item.name}
+                      {preventWidows(item.name)}
                     </p>
                     {item.role && (
                       <p className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">

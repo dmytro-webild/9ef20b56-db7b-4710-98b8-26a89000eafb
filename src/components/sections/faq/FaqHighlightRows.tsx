@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { preventWidows } from "@/utils/textUtils";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -29,12 +30,12 @@ const FaqHighlightRows = ({ title, items, ariaLabel, className }: FaqHighlightRo
       <div className="mx-auto flex w-[var(--container)] max-w-[56rem] flex-col items-center gap-[clamp(2.5rem,5vw,4rem)]">
         <MaskedLineReveal
           tag="h2"
-          text={title}
+          text={preventWidows(title)}
           from="110%"
           duration={0.6}
           stagger={0.04}
           ease={[0.16, 1, 0.3, 1]}
-          className="max-w-[20ch] text-balance text-center text-[length:var(--text-h1)] leading-[1.1] [overflow-wrap:anywhere]"
+          className="max-w-[36rem] text-balance text-center text-[length:var(--text-h1)] leading-[1.1]"
         />
         <ul className="w-full">
           {items.map((item, index) => {
@@ -57,7 +58,7 @@ const FaqHighlightRows = ({ title, items, ariaLabel, className }: FaqHighlightRo
                     onClick={() => toggle(index)}
                     className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 py-[clamp(1.25rem,2.2vw,1.75rem)] text-left"
                   >
-                    <div className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1] [overflow-wrap:anywhere]">{item.title}</div>
+                    <div className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1]">{preventWidows(item.title)}</div>
                     <div aria-hidden="true" className="relative mt-[0.3em] size-4 shrink-0">
                       <div className={cn("absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 transition-colors duration-[var(--dur-fast)]", active ? "bg-accent" : "bg-foreground")} />
                       <div
@@ -77,7 +78,7 @@ const FaqHighlightRows = ({ title, items, ariaLabel, className }: FaqHighlightRo
                   className={cn("grid transition-[grid-template-rows] duration-[var(--dur-base)] ease-[var(--ease-out)]", active ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="max-w-[40em] pb-[clamp(1.5rem,2.5vw,2rem)] pr-10 text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>
+                    <p className="max-w-[40em] pb-[clamp(1.5rem,2.5vw,2rem)] pr-10 text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{preventWidows(item.description)}</p>
                   </div>
                 </div>
                 <div aria-hidden="true" className="relative h-px bg-foreground/15">

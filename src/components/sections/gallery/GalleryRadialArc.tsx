@@ -4,6 +4,7 @@ import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { MotionMedia } from "@/components/kit/Media";
+import { preventWidows } from "@/utils/textUtils";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -99,9 +100,9 @@ const GalleryRadialArc = ({ title, items, ariaLabel, className }: GalleryRadialA
       <div className="relative mx-auto w-[var(--container)] [container-type:inline-size]">
         <motion.h2
           style={{ fontSize: `calc(100cqi / ${(ghostChars * 0.46).toFixed(2)})`, ...(reduce ? { scaleY: 1.9 } : { scaleY: ghostStretch, y: ghostY }) }}
-          className="absolute inset-x-0 top-0 origin-top select-none whitespace-nowrap text-center leading-[0.82] text-foreground/[0.06] [mask-image:linear-gradient(to_bottom,black_35%,transparent_95%)]"
+          className="absolute inset-x-0 top-0 origin-top select-none whitespace-nowrap text-center leading-[0.82] text-foreground/[0.06] [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]"
         >
-          {title}
+          {preventWidows(title)}
         </motion.h2>
         <div
           ref={stageRef}

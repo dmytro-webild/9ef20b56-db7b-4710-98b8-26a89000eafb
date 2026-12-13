@@ -56,7 +56,7 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
             {logoSrc ? (
               <Media src={logoSrc} alt={brand} decoding="async" loading="lazy" className="h-[clamp(1.25rem,1.7vw,1.5rem)] w-auto object-contain" />
             ) : (
-              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none [overflow-wrap:anywhere]">{brand}</p>
+              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none">{brand}</p>
             )}
           </a>
           {columns.length > 0 && (

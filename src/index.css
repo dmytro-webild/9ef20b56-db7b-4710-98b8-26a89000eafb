@@ -119,7 +119,7 @@
   }
 
   main :is(h1, h2, h3, h4, p, li, blockquote) {
-    text-wrap: balance !important;
+    text-wrap: pretty;
   }
 
   body {
