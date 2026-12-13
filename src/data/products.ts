@@ -28,11 +28,11 @@ export const productsData: Product[] = [
       "Designed in Hawaii for resort and everyday wear",
       "Elasticized comfortable neckline & flattering silhouette"
     ],
-    imageSrc: "https://img.b2bpic.net/free-vector/watercolor-hawaiian-shirt-pattern-design_23-2149504064.jpg",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163&_wi=2",
     imageAlt: "Tiarre Hawaii One Size Flower Pattern Dress",
     additionalImages: [
-      "https://img.b2bpic.net/free-vector/watercolor-hawaiian-shirt-pattern-design_23-2149504064.jpg",
-      "https://img.b2bpic.net/free-vector/colorful-watercolor-tropical-pattern_23-2147886786.jpg"
+      "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163&_wi=2",
+      "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1"
     ],
     meta: "$89.00",
     href: "/product/tiarre-hawaii-flower-pattern-dress"
@@ -74,10 +74,10 @@ export const productsData: Product[] = [
       "One Size versatile fit",
       "Ultra-lightweight drape"
     ],
-    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401&_wi=2",
     imageAlt: "Tiarre Hawaii One Size Ombre Pink, White & Beige Dress",
     additionalImages: [
-      "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
+      "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401&_wi=2",
       "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286"
     ],
     meta: "$129.00",
@@ -97,10 +97,10 @@ export const productsData: Product[] = [
       "High-contrast monochrome floral print",
       "Breathable fabric suitable for any season"
     ],
-    imageSrc: "https://img.b2bpic.net/free-vector/collection-simple-pattern-vectors-illustration_53876-61847.jpg",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005",
     imageAlt: "Black and White Flower Pattern Set",
     additionalImages: [
-      "https://img.b2bpic.net/free-vector/collection-simple-pattern-vectors-illustration_53876-61847.jpg"
+      "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005"
     ],
     meta: "$65.00",
     href: "/product/black-and-white-flower-pattern-set"
@@ -203,10 +203,10 @@ export const productsData: Product[] = [
       "No expiration date",
       "Physical card available for in-store pickup or gift presentation"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-gift-voucher-with-decoration_23-2149243853.jpg",
-    imageAlt: "Beautiful gift voucher with decoration",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/JatemLogoPNG_540x.png?v=1613695260",
+    imageAlt: "Jatem Store Gift Card",
     additionalImages: [
-      "https://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267"
+      "https://jatemclothing.com/cdn/shop/files/JatemLogoPNG_540x.png?v=1613695260"
     ],
     meta: "From $25.00",
     href: "/product/jatem-store-gift-card"
@@ -224,10 +224,10 @@ export const productsData: Product[] = [
       "Relaxed vacation fit",
       "Boutique showcase design"
     ],
-    imageSrc: "https://img.b2bpic.net/free-vector/colorful-watercolor-tropical-pattern_23-2147886786.jpg",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
     imageAlt: "Colorful watercolor tropical pattern design",
     additionalImages: [
-      "https://img.b2bpic.net/free-vector/colorful-watercolor-tropical-pattern_23-2147886786.jpg"
+      "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163"
     ],
     meta: "$95.00",
     href: "/product/colorful-watercolor-tropical-pattern"
@@ -245,10 +245,10 @@ export const productsData: Product[] = [
       "Phone: 954.755.7375",
       "Personalized styling sessions and VIP shopping events"
     ],
-    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=2",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286",
     imageAlt: "Jatem Boutique Coral Springs Store Display",
     additionalImages: [
-      "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=2"
+      "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286"
     ],
     meta: "Visit In-Store",
     href: "/product/jatem-boutique-coral-springs-store-display"
