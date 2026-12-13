@@ -112,6 +112,9 @@ const HeroStatsTakeover = ({
   const [left, setLeft] = useState<string | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [entryZoomKey, setEntryZoomKey] = useState(0);
+  const [isMobileZoomed, setIsMobileZoomed] = useState(false);
+  const [showZoomBanner, setShowZoomBanner] = useState(true);
   const count = useMotionValue(0);
   const countText = useTransform(count, (v) => pad(Math.round(v)));
 
@@ -125,6 +128,14 @@ const HeroStatsTakeover = ({
   const locked = loading && play;
 
   const displayProducts = products.length > 0 ? products : DEFAULT_PRODUCTS;
+
+  // Auto hide initial entry zoom banner after zoom finishes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowZoomBanner(false);
+    }, (textAt + 3.2) * 1000);
+    return () => clearTimeout(timer);
+  }, [textAt, entryZoomKey]);
 
   // Auto cycle products in 3D deck every 4.5s unless hovered
   useEffect(() => {
@@ -191,18 +202,69 @@ const HeroStatsTakeover = ({
       aria-label={ariaLabel || "Hero section"}
       className={cn("relative flex min-h-svh flex-col overflow-hidden bg-deep text-foreground py-[var(--section-space)] lg:py-0 lg:h-svh lg:min-h-[46rem]", className)}
     >
-      {/* Background Media with Parallax */}
+      {/* Background Media with Parallax (Desktop) & Entry Zoom into Dress Model (Mobile) */}
       <motion.div aria-hidden="true" style={reduce ? undefined : ({ y: photoY, scale: photoScale } as unknown as MotionStyle)} className="absolute inset-0">
+        {/* Desktop View */}
         <motion.div
           initial={reduce ? false : { scale: 1.2 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.3, ease: expoOut, delay: base }}
-          className="relative size-full"
+          className="hidden lg:block relative size-full"
         >
           <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.88]" />
         </motion.div>
+
+        {/* Mobile View with Entry Zoom into Featured Model wearing Dress */}
+        <motion.div
+          key={`mobile-hero-bg-${entryZoomKey}`}
+          initial={reduce ? false : { scale: 1.0, objectPosition: "50% 0%" }}
+          animate={
+            reduce
+              ? false
+              : isMobileZoomed
+              ? { scale: 1.85, objectPosition: "50% 25%" }
+              : { scale: [1.0, 1.48], objectPosition: ["50% 0%", "50% 22%"] }
+          }
+          transition={{
+            duration: isMobileZoomed ? 0.8 : 2.5,
+            ease: expoOut,
+            delay: isMobileZoomed ? 0 : textAt,
+          }}
+          className="lg:hidden relative size-full origin-top"
+        >
+          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover brightness-[0.88] transition-all duration-700" />
+        </motion.div>
       </motion.div>
       {imageAlt && <p className="sr-only">{imageAlt}</p>}
+
+      {/* Mobile Entry Camera Viewfinder / Zoom Indicator Overlay */}
+      {!reduce && (
+        <motion.div
+          key={`zoom-frame-${entryZoomKey}`}
+          initial={{ opacity: 0, scale: 1.25 }}
+          animate={
+            showZoomBanner
+              ? { opacity: [0, 0.95, 0.95, 0], scale: [1.25, 1, 1, 0.96] }
+              : { opacity: 0 }
+          }
+          transition={{ duration: 2.5, times: [0, 0.2, 0.8, 1], ease: expoOut, delay: textAt }}
+          aria-hidden="true"
+          className="pointer-events-none lg:hidden absolute inset-x-4 top-14 bottom-28 rounded-2xl border border-accent/40 shadow-[0_0_40px_rgba(255,92,77,0.3)] flex flex-col justify-between p-3.5 z-20"
+        >
+          {/* Viewfinder corner ticks */}
+          <div className="flex justify-between items-center text-[10px] font-mono uppercase tracking-widest text-accent bg-card/80 px-2.5 py-1 rounded backdrop-blur-md border border-accent/30 self-start shadow-md">
+            <span className="flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-accent animate-ping" />
+              FOCUSING DRESS MODEL • 1.5X ZOOM
+            </span>
+          </div>
+
+          <div className="self-center bg-card/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-accent text-xs font-[family-name:var(--font-heading)] uppercase text-foreground tracking-wider shadow-xl flex items-center gap-2">
+            <span className="text-accent animate-pulse">✨</span>
+            Entry Zoom into Featured Model
+          </div>
+        </motion.div>
+      )}
 
       {/* High-Contrast Backdrop Overlays matching theme */}
       <div
@@ -264,15 +326,35 @@ const HeroStatsTakeover = ({
               </div>
             </h1>
 
-            {/* Mobile 3D Product Deck */}
+            {/* Mobile 3D Product Deck with Entry Zoom into Featured Model */}
             <motion.div
-              initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              key={`mobile-deck-${entryZoomKey}`}
+              initial={reduce ? false : { opacity: 0, scale: 0.88, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, ease: expoOut, delay: textAt + 0.2 }}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              className="lg:hidden my-2 w-full max-w-sm mx-auto"
+              className="lg:hidden my-2 w-full max-w-sm mx-auto flex flex-col gap-2"
             >
+              {/* Mobile Entry Zoom Header & Controls */}
+              <div className="flex items-center justify-between px-1 text-xs font-[family-name:var(--font-heading)] uppercase tracking-wider">
+                <span className="flex items-center gap-1.5 text-accent font-semibold drop-shadow-sm">
+                  <span className="inline-block size-2 rounded-full bg-accent animate-pulse" />
+                  Featured Model Zoom
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileZoomed((prev) => !prev);
+                    setShowZoomBanner(true);
+                    setEntryZoomKey((k) => k + 1);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-card/90 border border-accent/50 px-3 py-1 text-[11px] font-bold text-foreground hover:bg-accent hover:text-accent-foreground transition-all shadow-md active:scale-95"
+                >
+                  {isMobileZoomed ? "🔍 Zoom Out" : "🔍 Replay Entry Zoom"}
+                </button>
+              </div>
+
               <div className="relative aspect-[4/3] w-full [perspective:1000px] flex items-center justify-center">
                 {displayProducts.map((prod, idx) => {
                   const isCurrent = idx === activeIdx;
@@ -320,8 +402,28 @@ const HeroStatsTakeover = ({
                       className="absolute inset-0 cursor-pointer rounded-[var(--radius-card)] border border-border bg-card/90 backdrop-blur-md p-3 shadow-[0_16px_36px_rgba(0,0,0,0.6)] group transition-all"
                     >
                       <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)-2px)] bg-black/40">
-                        <Media src={prod.imageSrc} alt={prod.imageAlt || prod.title} className="size-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                        {/* Smooth Entry Zoom motion into featured model wearing dress */}
+                        <motion.div
+                          animate={
+                            reduce
+                              ? { scale: 1 }
+                              : isCurrent
+                              ? {
+                                  scale: isMobileZoomed ? 1.45 : [1.0, 1.25],
+                                  objectPosition: ["50% 0%", "50% 20%"],
+                                }
+                              : { scale: 1 }
+                          }
+                          transition={
+                            isCurrent && !reduce
+                              ? { duration: isMobileZoomed ? 0.6 : 2.4, ease: expoOut, delay: textAt + 0.3 }
+                              : { duration: 0.5 }
+                          }
+                          className="size-full overflow-hidden"
+                        >
+                          <Media src={prod.imageSrc} alt={prod.imageAlt || prod.title} className="size-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </motion.div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
 
                         {/* Card Top Badges */}
                         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
