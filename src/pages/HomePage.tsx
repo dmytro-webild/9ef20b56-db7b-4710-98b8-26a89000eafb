@@ -27,7 +27,7 @@ export default function HomePage() {
               label: "Retail Store & Online"
             }
           ]}
-          imageSrc="https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849"
+          imageSrc="https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1"
           imageAlt="Jatem Boutique fashion store display"
           primaryButton={{
             text: "Shop Featured Items",
@@ -60,7 +60,7 @@ export default function HomePage() {
           }}
           photos={[
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759&_wi=1",
               imageAlt: "Jatem Boutique Women's Fashion Store Coral Springs FL"
             },
             {
@@ -93,7 +93,7 @@ export default function HomePage() {
               title: "Black and White Set",
               description: "Flower pattern black and white matching top and bottom set (Small, Medium, Large).",
               meta: "$65.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg?_wi=1",
               imageAlt: "Flower pattern black and white set"
             },
             {
@@ -127,7 +127,7 @@ export default function HomePage() {
           title="Boutique Showcase"
           items={[
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=2",
               imageAlt: "Jatem Boutique clothing storefront display"
             },
             {
@@ -139,7 +139,7 @@ export default function HomePage() {
               imageAlt: "Young woman in flowered dress"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg?_wi=2",
               imageAlt: "Black and white set"
             },
             {
@@ -147,7 +147,7 @@ export default function HomePage() {
               imageAlt: "Fashion portrait of young elegant woman"
             },
             {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759&_wi=2",
               imageAlt: "Jatem Boutique Coral Springs"
             }
           ]}
