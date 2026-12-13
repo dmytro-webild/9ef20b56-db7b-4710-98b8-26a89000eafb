@@ -6,7 +6,6 @@ import { twMerge } from "tailwind-merge";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
 import Media from "@/components/kit/Media";
-import { groupWordsMinTwo, preventWidows } from "@/utils/textUtils";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -166,7 +165,6 @@ const HeroStatsTakeover = ({
     transition: { duration: 0.7, ease: expoOut, delay },
   });
 
-  const wordGroups = groupWordsMinTwo(title);
   const hasButtons = Boolean(primaryButton || secondaryButton);
   const shown = stats.slice(0, 3);
 
@@ -212,24 +210,28 @@ const HeroStatsTakeover = ({
         <div className="flex-1" />
 
         <div className="relative flex flex-col gap-[2rem] lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 max-w-[38rem] flex-col gap-[1.5rem]">
+          <div className="flex min-w-0 max-w-[42rem] lg:max-w-[44rem] flex-col gap-[1.5rem]">
             <h1 aria-label={title} className="text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1.05] tracking-tight">
               <div aria-hidden="true" className="flex flex-wrap gap-x-[0.35em] gap-y-[0.1em]">
-                {wordGroups.map((group, i) => (
-                  <div key={`${i}-${group}`} className="inline-block overflow-hidden py-[0.15em] -my-[0.15em] align-top">
-                    <motion.div {...rise(textAt + 0.2 + i * 0.08)} className="whitespace-nowrap">
-                      {group}
+                {title.split(" ").map((word, i) => (
+                  <div key={`${i}-${word}`} className="inline-block overflow-hidden py-[0.2em] -my-[0.2em] align-top">
+                    <motion.div {...rise(textAt + 0.2 + i * 0.06)}>
+                      {word}
                     </motion.div>
                   </div>
                 ))}
               </div>
             </h1>
             {description && (
-              <div className="overflow-hidden py-[0.1em] -my-[0.1em]">
-                <motion.p {...rise(textAt + 0.3)} className="text-[length:var(--text-body)] leading-[1.4] text-white/85">
-                  {preventWidows(description)}
-                </motion.p>
-              </div>
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.3 }}
+              >
+                <p className="text-[length:var(--text-body)] md:text-[clamp(1.05rem,0.95rem+0.35vw,1.25rem)] leading-[1.6] text-white/90 text-left text-pretty font-normal">
+                  {description}
+                </p>
+              </motion.div>
             )}
             {hasButtons && (
               <motion.div
