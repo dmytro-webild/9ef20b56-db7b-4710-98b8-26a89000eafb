@@ -73,47 +73,68 @@ export default function HomePage() {
 
       <div id="products" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="products" data-scene>
         <FeaturesRideAlongRows
-          title="Featured Products"
+          title="Designs & Product Collections"
           items={[
             {
               title: "Tiarre Hawaii One Size Flower Pattern Dress",
-              description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette.",
+              description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette in vibrant floral print.",
               meta: "$89.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-asian-woman-yellow-summer-dress-stands-with-plumeria-thai-flower-hair-round-earrings_343596-2106.jpg",
-              imageAlt: "Portrait of asian woman in yellow summer dress stands with plumeria thai flower in hair and round earrings"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii One Size Flower Pattern Dress"
             },
             {
               title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
-              description: "Tiarre Hawaii mini dress with soft ombre tie-dye colors.",
+              description: "Signature Tiarre Hawaii mini dress crafted with soft ombre tie-dye coloring.",
               meta: "$89.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-shot-graceful-girl-relaxing-sunny-day-stylish-short-haired-lady-white-dress-dancing-street_197531-9453.jpg",
-              imageAlt: "Outdoor shot of graceful girl relaxing in sunny day. Stylish short-haired lady in white dress dancing on the street."
-            },
-            {
-              title: "Black and White Set",
-              description: "Flower pattern black and white matching top and bottom set (Small, Medium, Large).",
-              meta: "$65.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg?_wi=1",
-              imageAlt: "Flower pattern black and white set"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageAlt: "Hombre Tye Dye Mini One Size Tiarre Hawaii"
             },
             {
               title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
-              description: "Tiarre Hawaii one size dress featuring a gradient of pink, white, and beige tones.",
+              description: "Elegant full-length Tiarre Hawaii dress featuring a gradient of soft pink, white, and beige tones.",
               meta: "$129.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-pretty-caucasian-romantic-woman-alone-summer-cute-dress-vacation-luxury-villa_343596-460.jpg",
-              imageAlt: "Young pretty caucasian romantic woman alone in summer cute dress on vacation at luxury villa"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii One Size Ombre Pink, White & Beige Dress"
+            },
+            {
+              title: "Black and White Flower Pattern Set",
+              description: "Flowered pattern black and white matching top and bottom set (Small, Medium, Large).",
+              meta: "$65.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageAlt: "Black and White Flower Pattern Matching Set"
             },
             {
               title: "Jelly Sandals - Black and Nude Colors",
-              description: "Chic jelly sandals detailed with gold studs, available in black and nude shades.",
+              description: "Chic waterproof jelly sandals detailed with pyramid gold studs, available in black and nude.",
               meta: "$29.00",
               imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694",
-              imageAlt: "Jelly Sandals Gold Studs"
+              imageAlt: "Jelly Sandals Gold Studs in Black and Nude"
             },
             {
-              title: "Jatem Gift Card",
-              description: "The perfect gift for store shopping at our Coral Springs brick and mortar location.",
-              meta: "$25.00",
+              title: "Casual Wear & Everyday Essentials",
+              description: "Weekly arrivals of casual tops, shorts, jeans, laid-back dresses, and comfortable daywear.",
+              meta: "New Arrivals Weekly",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849",
+              imageAlt: "Casual Wear & Tops Collection"
+            },
+            {
+              title: "Evening Wear & Formal Dresses",
+              description: "Glamorous evening dresses, cocktail gowns, and special holiday event attire.",
+              meta: "In-Store & Online",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286",
+              imageAlt: "Evening Wear & Formal Dresses Collection"
+            },
+            {
+              title: "Handbags, Purses & Clutches",
+              description: "Trendy handbags, woven totes, chic clutches, and stylish purses to complete any look.",
+              meta: "Boutique Exclusive",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageAlt: "Handbags & Accessories Collection"
+            },
+            {
+              title: "Jatem Store Gift Card",
+              description: "The ideal gift for brick and mortar store shopping at our Coral Springs, FL retail location.",
+              meta: "From $25.00",
               imageSrc: "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
               imageAlt: "Jatem Gift Card for Brick and Mortar Store Only"
             }
@@ -124,31 +145,31 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryRadialArc" data-webild-section-id="GalleryRadialArc-1" data-section="gallery" data-gallery>
         <GalleryRadialArc
-          title="Boutique Showcase"
+          title="Boutique Designs Showcase"
           items={[
             {
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii Flower Pattern Dress"
+            },
+            {
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageAlt: "Hombre Tye Dye Mini Tiarre Hawaii"
+            },
+            {
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageAlt: "Black and White Matching Set"
+            },
+            {
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress"
+            },
+            {
+              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694",
+              imageAlt: "Jelly Sandals Gold Studs Black and Nude"
+            },
+            {
               imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=2",
-              imageAlt: "Jatem Boutique clothing storefront display"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/view-hawaiian-shirts-with-floral-print-hangers-sunglasses_23-2149366090.jpg",
-              imageAlt: "View of hawaiian shirts with floral print on hangers and sunglasses"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-flowered-dress_23-2148135607.jpg",
-              imageAlt: "Young woman in flowered dress"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg?_wi=2",
-              imageAlt: "Black and white set"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/fashion-portrait-young-elegant-woman_1328-2651.jpg",
-              imageAlt: "Fashion portrait of young elegant woman"
-            },
-            {
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759&_wi=2",
-              imageAlt: "Jatem Boutique Coral Springs"
+              imageAlt: "Jatem Boutique Coral Springs Store Display"
             }
           ]}
         />
