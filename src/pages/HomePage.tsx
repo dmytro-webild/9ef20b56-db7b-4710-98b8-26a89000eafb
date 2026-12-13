@@ -139,7 +139,7 @@ export default function HomePage() {
               description: "Flowered pattern black and white matching top and bottom set (Small, Medium, Large).",
               meta: "$65.00",
               href: "/product/black-and-white-flower-pattern-set",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005&_wi=1",
               imageAlt: "Black and White Flower Pattern Set"
             },
             {
@@ -212,7 +212,7 @@ export default function HomePage() {
               description: "Flowered pattern black and white matching top & bottom set.",
               meta: "$65.00",
               href: "/product/black-and-white-flower-pattern-set",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005&_wi=2",
               imageAlt: "Black and White Matching Set"
             },
             {
@@ -320,7 +320,7 @@ export default function HomePage() {
               quote: "Found the cutiest black and white set and jelly sandals here. Subscribing to the newsletter gave me 15% OFF right away!",
               name: "Michelle Brooks",
               role: "Online Customer",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005&_wi=3",
               imageAlt: "Black and White Set"
             }
           ]}
