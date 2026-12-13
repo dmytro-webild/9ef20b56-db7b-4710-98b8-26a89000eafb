@@ -4,6 +4,7 @@ import { usePreloadImages } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import { preventWidows } from "@/utils/textUtils";
 import FilmPreviewLayers, { useFilmPreview } from "@/components/animation/FilmPreview";
 import Media from "@/components/kit/Media";
 
@@ -31,15 +32,15 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} data-scene="" className={cn("relative overflow-clip bg-deep py-[var(--section-space)] text-deep-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <MaskedLineReveal tag="h2" text={title} duration={0.6} stagger={0.04} ease={EXPO} className="mx-auto max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-[1.1] [overflow-wrap:anywhere]" />
+        <MaskedLineReveal tag="h2" text={preventWidows(title)} duration={0.6} stagger={0.04} ease={EXPO} className="mx-auto max-w-[32rem] text-balance text-center text-[length:var(--text-h1)] leading-[1.1]" />
         <div {...listProps} className="relative mt-[clamp(3rem,7vw,7.5rem)]">
           <ul className="flex flex-col">
             {items.map((item, index) => {
               const body = (
                 <div className="flex flex-col gap-[0.5rem] pb-[1rem] pt-[clamp(1.5rem,2.5vw,2rem)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
                   <div className="flex min-w-0 flex-col gap-[0.375rem]">
-                    <h3 className="text-[length:var(--text-h3)] leading-[1] [overflow-wrap:anywhere]">{item.title}</h3>
-                    {item.description && <p className="text-[length:var(--text-small)] leading-[1.4]">{item.description}</p>}
+                    <h3 className="text-[length:var(--text-h3)] leading-[1.15]">{preventWidows(item.title)}</h3>
+                    {item.description && <p className="text-[length:var(--text-small)] leading-[1.4]">{preventWidows(item.description)}</p>}
                   </div>
                   {item.meta && <p className="shrink-0 whitespace-nowrap text-[length:var(--text-small)] leading-[1.4] tabular-nums">{item.meta}</p>}
                 </div>

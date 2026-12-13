@@ -94,7 +94,7 @@ const NavbarYellowTile = ({ brand, logoSrc, navItems, cta, socials = [], menuTex
                       initial={reduce ? false : { y: "100%", rotate: 5 }}
                       animate={{ y: "0%", rotate: 0, transition: { duration: 0.75, ease: linkEase, delay: 0.35 + index * 0.05 } }}
                       exit={reduce ? undefined : { y: "-100%", rotate: -5, transition: { duration: 0.5, ease: linkEase, delay: index * 0.03 } }}
-                      className="block origin-left text-center text-[length:min(calc(var(--text-h1)*1.87),12cqw)] leading-[0.92] pb-[0.13em] tracking-[-0.04em] [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-60"
+                      className="block origin-left text-center text-[length:min(calc(var(--text-h1)*1.87),12cqw)] leading-[0.92] pb-[0.13em] tracking-[-0.04em] transition-opacity duration-300 hover:opacity-60"
                     >
                       {item.name}
                     </motion.a>

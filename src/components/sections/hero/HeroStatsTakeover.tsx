@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
 import Media from "@/components/kit/Media";
+import { groupWordsMinTwo, preventWidows } from "@/utils/textUtils";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -165,7 +166,7 @@ const HeroStatsTakeover = ({
     transition: { duration: 0.7, ease: expoOut, delay },
   });
 
-  const words = title.split(/\s+/).filter(Boolean);
+  const wordGroups = groupWordsMinTwo(title);
   const hasButtons = Boolean(primaryButton || secondaryButton);
   const shown = stats.slice(0, 3);
 
@@ -211,22 +212,22 @@ const HeroStatsTakeover = ({
         <div className="flex-1" />
 
         <div className="relative flex flex-col gap-[2rem] lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 max-w-[36rem] flex-col gap-[1.5rem]">
-            <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1] [overflow-wrap:anywhere]">
-              <div aria-hidden="true">
-                {words.map((word, i) => (
-                  <div key={`${i}-${word}`} className="inline-block overflow-hidden align-top">
-                    <motion.div {...rise(textAt + 0.2 + i * 0.05)} className="whitespace-pre">
-                      {`${word}${i < words.length - 1 ? " " : ""}`}
+          <div className="flex min-w-0 max-w-[38rem] flex-col gap-[1.5rem]">
+            <h1 aria-label={title} className="text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1.05] tracking-tight">
+              <div aria-hidden="true" className="flex flex-wrap gap-x-[0.35em] gap-y-[0.1em]">
+                {wordGroups.map((group, i) => (
+                  <div key={`${i}-${group}`} className="inline-block overflow-hidden py-[0.15em] -my-[0.15em] align-top">
+                    <motion.div {...rise(textAt + 0.2 + i * 0.08)} className="whitespace-nowrap">
+                      {group}
                     </motion.div>
                   </div>
                 ))}
               </div>
             </h1>
             {description && (
-              <div className="overflow-hidden">
-                <motion.p {...rise(textAt + 0.3)} className="text-pretty text-[length:var(--text-body)] leading-[1.4] text-white/85">
-                  {description}
+              <div className="overflow-hidden py-[0.1em] -my-[0.1em]">
+                <motion.p {...rise(textAt + 0.3)} className="text-[length:var(--text-body)] leading-[1.4] text-white/85">
+                  {preventWidows(description)}
                 </motion.p>
               </div>
             )}
