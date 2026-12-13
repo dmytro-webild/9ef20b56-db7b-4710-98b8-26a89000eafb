@@ -171,7 +171,7 @@ export default function HomePage() {
               description: "Trendy handbags, woven totes, chic clutches, and stylish purses to complete any look.",
               meta: "Boutique Exclusive",
               href: "/product/handbags-purses-clutches",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759&_wi=1",
               imageAlt: "Handbags & Accessories Collection"
             },
             {
@@ -252,7 +252,7 @@ export default function HomePage() {
               name: "Coral Springs Boutique",
               price: "Visit Us",
               description: "Spoil yourself or get that special someone a unique gift in our Coral Springs retail store.",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759&_wi=2",
               imageAlt: "Coral Springs Boutique store display",
               features: [
                 "6240 Coral Ridge Drive #108, Coral Springs, FL 33076",
