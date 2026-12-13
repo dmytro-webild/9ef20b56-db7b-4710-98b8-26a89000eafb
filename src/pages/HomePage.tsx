@@ -11,108 +11,111 @@ export default function HomePage() {
     <>
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
-          title="JATEM Minimalist Streetwear"
-          description="Streetwear distilled to clean lines, heavy fabrics, and architectural cuts for modern daily wear."
+          title="WHAT MAKES YOU UNIQUE?"
+          description="Jatem Boutique is a women's clothing & accessories store in Coral Springs, FL and online. Discover casual and evening wear, dresses, sets, handbags, and accessories."
           stats={[
             {
-              value: "10k+",
-              label: "Members"
+              value: "15%",
+              label: "OFF 1st Order"
             },
             {
-              value: "98%",
-              label: "Quality Score"
+              value: "Weekly",
+              label: "New Arrivals"
             },
             {
-              value: "100%",
-              label: "Ethical Origin"
+              value: "Coral Springs",
+              label: "Retail Store & Online"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/workshop-is-full-work-by-tailors_329181-14375.jpg"
-          imageAlt="tailors working in a studio"
+          imageSrc="https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849"
+          imageAlt="Jatem Boutique fashion store display"
           primaryButton={{
-            text: "Explore series",
-            href: "#gallery"
+            text: "Shop Featured Items",
+            href: "#products"
           }}
           secondaryButton={{
-            text: "Our philosophy",
-            href: "#statement-highlight-quote-1"
+            text: "Store Location & Hours",
+            href: "#pricing-line-columns"
           }}
         />
       </div>
 
-      <div id="statement-highlight-quote-1" data-webild-section="StatementHighlightQuote" data-webild-section-id="StatementHighlightQuote-1" data-section="statement-highlight-quote-1">
+      <div id="about" data-webild-section="StatementHighlightQuote" data-webild-section-id="StatementHighlightQuote-1" data-section="about">
         <StatementHighlightQuote
           parts={[
             {
-              text: "We cut away excess noise to let custom textiles and precise architectural proportions speak."
+              text: "Jatem stemmed from the French saying for 'Je t'aime' (I Love You) — "
             },
             {
-              text: "Raw urban utility meets restraint.",
+              text: "demonstrating our deep love and passion for fashion.",
               highlight: true
             },
             {
-              text: "We craft substantial garments that remain completely effortless from the very first wear."
-            },
-            {
-              text: "Pure minimalist structure.",
-              highlight: true
+              text: "We provide a very homey, welcoming, and unique atmosphere where you can complete your entire outfit for casual or evening wear in any season."
             }
           ]}
           author={{
-            name: "Jordan Foster",
-            role: "Creative Director"
+            name: "Jatem Boutique Team",
+            role: "6240 Coral Ridge Drive #108, Coral Springs, FL"
           }}
           photos={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/still-life-with-classic-shirts_23-2150828621.jpg",
-              imageAlt: "Still life with classic shirts"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageAlt: "Jatem Boutique Women's Fashion Store Coral Springs FL"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/school-scene-with-queer-teens_23-2150379366.jpg",
-              imageAlt: "three friends standing in a doorway"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/2015-12-19_18.55.24_1600x.jpg?v=1613663286",
+              imageAlt: "Jatem Boutique clothing display"
             }
           ]}
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="services" data-scene>
+      <div id="products" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="products" data-scene>
         <FeaturesRideAlongRows
-          title="Rotational staples"
+          title="Featured Products"
           items={[
             {
-              title: "Essential Tee",
-              description: "280 GSM combed organic cotton with a slight drop shoulder.",
-              meta: "280 GSM Cotton",
-              imageSrc: "https://img.b2bpic.net/free-photo/little-girl-holding-fingers-head-as-bull-horns-black-t-shirt-mask-looking-funny-front-view_176474-33730.jpg",
-              imageAlt: "Little girl holding fingers over head as bull horns in black t-shirt, mask and looking funny , front view."
+              title: "Tiarre Hawaii One Size Flower Pattern Dress",
+              description: "Beautiful summer flower pattern dress with a relaxed, comfortable silhouette.",
+              meta: "$89.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii One Size Flower Pattern Dress"
             },
             {
-              title: "Utility Joggers",
-              description: "Tapered dense fleece with concealed side zip pockets.",
-              meta: "Dense Fleece",
-              imageSrc: "https://img.b2bpic.net/free-photo/grunge-scratch-texture-aged-paint_1194-9473.jpg",
-              imageAlt: "grunge scratch texture on paint"
+              title: "Hombre Tye Dye Mini One Size Tiarre Hawaii",
+              description: "Tiarre Hawaii mini dress with soft ombre tie-dye colors.",
+              meta: "$89.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageAlt: "Hombre Tye Dye mini One size Tiarre Hawaii"
             },
             {
-              title: "Oversized Hoodie",
-              description: "500 GSM double-lined hood fleece engineered without drawstrings.",
-              meta: "500 GSM Fleece",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-smiley-woman-with-earphones_23-2149429040.jpg",
-              imageAlt: "Side view smiley woman with earphones"
+              title: "Black and White Set",
+              description: "Flower pattern black and white matching top and bottom set (Small, Medium, Large).",
+              meta: "$65.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageAlt: "Flower pattern black and white set"
             },
             {
-              title: "Tailored Jacket",
-              description: "Architectural wool blend cut with concealed front snap closures.",
-              meta: "Wool Blend",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-tie-dye-textile_23-2148778221.jpg",
-              imageAlt: "top view of tie-dye textile"
+              title: "Tiarre Hawaii One Size Ombre Pink, White & Beige",
+              description: "Tiarre Hawaii one size dress featuring a gradient of pink, white, and beige tones.",
+              meta: "$129.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii One Size Ombre pink, white and beige"
             },
             {
-              title: "Minimalist Cap",
-              description: "Unstructured six-panel crown made from matte water-resistant nylon.",
-              meta: "Matte Nylon",
-              imageSrc: "https://img.b2bpic.net/free-photo/photo-wall-texture-pattern_58702-14994.jpg",
-              imageAlt: "photo of wall texture pattern"
+              title: "Jelly Sandals - Black and Nude Colors",
+              description: "Chic jelly sandals detailed with gold studs, available in black and nude shades.",
+              meta: "$29.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694",
+              imageAlt: "Jelly Sandals Gold Studs"
+            },
+            {
+              title: "Jatem Gift Card",
+              description: "The perfect gift for store shopping at our Coral Springs brick and mortar location.",
+              meta: "$25.00",
+              imageSrc: "http://jatemclothing.com/cdn/shop/files/File_Jun_14_3_29_31_PM_1200x1200.jpeg?v=1613695267",
+              imageAlt: "Jatem Gift Card for Brick and Mortar Store Only"
             }
           ]}
           viewText="Explore"
@@ -121,39 +124,31 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryRadialArc" data-webild-section-id="GalleryRadialArc-1" data-section="gallery" data-gallery>
         <GalleryRadialArc
-          title="Vanguard"
+          title="Boutique Showcase"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/non-binary-person-looking-away_23-2148757515.jpg",
-              imageAlt: "Non binary person looking away"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849",
+              imageAlt: "Jatem Boutique clothing storefront display"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-sweater-threatens_140725-7577.jpg",
-              imageAlt: "Woman in black sweater threatens"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_1200x1200.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii Flower Pattern Dress"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/lifestyle-young-friends-outdoors_23-2148140852.jpg",
-              imageAlt: "three friends sitting outdoors"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5670_1200x1200.jpg?v=1754509915",
+              imageAlt: "Hombre Tye Dye mini dress"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/sad-looking-young-bearded-man-blank-black-longsleeve-cotton-sweatshirt-felt-mountain-hat-with-white-brick-walls_346278-932.jpg",
-              imageAlt: "Sad looking young bearded man in blank black longsleeve cotton sweatshirt and felt mountain hat with white brick walls"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_1200x1200.jpg?v=1754507005",
+              imageAlt: "Black and white set"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-putting-sneaker-studio-shoot_53876-97145.jpg",
-              imageAlt: "Man putting on sneaker studio shoot"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_1200x1200.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii Ombre dress"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/we-have-new-order-this-dress_329181-14379.jpg",
-              imageAlt: "tailors reviewing dress design"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/still-life-fashion-designer-s-office_23-2150543700.jpg",
-              imageAlt: "fashion designer workspace"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/fashion-portrait-young-businessman-handsome-model-man-dressed-elegant-brown-suit-with-accessories_158538-11181.jpg",
-              imageAlt: "Fashion portrait of young businessman handsome model man dressed in elegant brown suit with accessories"
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/Jatem_Boutique_Womens_Fashion_Store_Coral_Springs_FL_530x530.png?v=1754578759",
+              imageAlt: "Jatem Boutique Coral Springs"
             }
           ]}
         />
@@ -161,37 +156,38 @@ export default function HomePage() {
 
       <div id="pricing-line-columns" data-webild-section="PricingLineColumns" data-webild-section-id="PricingLineColumns-1" data-section="pricing-line-columns">
         <PricingLineColumns
-          title="Tiered Release Access"
-          ariaLabel="Membership access tiers"
+          title="Visit Us & Exclusive Perks"
+          ariaLabel="Boutique information and newsletter offers"
           items={[
             {
-              name: "Core Access",
-              price: "$99/yr",
-              description: "Guaranteed access to main seasonal drops before general launch.",
+              name: "Coral Springs Boutique",
+              price: "Visit Us",
+              description: "Spoil yourself or get that special someone a unique gift in our Coral Springs retail store.",
               features: [
-                "24-hour priority drop window",
-                "Complimentary global standard shipping",
-                "Private seasonal lookbook access"
+                "6240 Coral Ridge Drive #108, Coral Springs, FL 33076",
+                "Support Phone: 954.755.7375",
+                "Support Email: jatemboutique@yahoo.com",
+                "Mon - Fri: 10am - 8pm | Sat: 10am - 8pm | Sun: 11am - 5pm"
               ],
               cta: {
-                text: "Reserve Access",
-                href: "#faq-highlight-rows"
+                text: "Get Directions",
+                href: "https://maps.google.com/?q=6240+Coral+Ridge+Drive+%23108,+Coral+Springs,+FL+33076"
               },
               featured: false
             },
             {
-              name: "Elite Access",
-              price: "$199/yr",
-              description: "Full access to limited capsule releases, sample sales, and studio events.",
+              name: "Newsletter Subscriber",
+              price: "15% OFF",
+              description: "Subscribe to our newsletter and get 15% OFF your first online purchase plus VIP event invites.",
               features: [
-                "48-hour priority reservation",
-                "Private studio showroom invites",
-                "Dedicated client concierge",
-                "Complimentary global express shipping"
+                "15% OFF discount on first online store purchase",
+                "Weekly updates on brand new clothing arrivals",
+                "Invites to Jatem girls fashion show events & parties",
+                "Exclusive social media promotions (@JatemFashion)"
               ],
               cta: {
-                text: "Reserve Access",
-                href: "#faq-highlight-rows"
+                text: "Subscribe for 15% OFF",
+                href: "mailto:jatemboutique@yahoo.com?subject=Newsletter%2015%25%20OFF%20Subscribe"
               },
               featured: true
             }
@@ -201,39 +197,30 @@ export default function HomePage() {
 
       <div id="testimonial-highlight-skip" data-webild-section="TestimonialHighlightSkip" data-webild-section-id="TestimonialHighlightSkip-1" data-section="testimonial-highlight-skip">
         <TestimonialHighlightSkip
-          title="From the community"
+          title="What Our Shoppers Say"
           ariaLabel="Client testimonials"
           interval={5000}
           items={[
             {
-              quote: "The structural drape and heavy organic cotton make the heavy hoodie an essential *daily wardrobe centerpiece*.",
-              name: "Jordan Foster",
-              role: "Creative Director"
+              quote: "Jatem Boutique is my absolute favorite store in Coral Springs! The team styled me for a wedding and I got so many compliments.",
+              name: "Sarah Jenkins",
+              role: "Coral Springs Shopper",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii Flower Dress"
             },
             {
-              quote: "Precision tailoring meets clean urban lines. The oversized blazer has become my *go-to gallery uniform*.",
-              name: "Natalie Morales",
-              role: "Architect"
+              quote: "I love the warm and homey atmosphere at Jatem. Their Tiarre Hawaii dresses are so lightweight, flattering, and beautiful!",
+              name: "Elena Martinez",
+              role: "Verified Buyer",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii Ombre Dress"
             },
             {
-              quote: "Uncompromising fabric weight and clean seam alignment. JATEM balances *architectural form with comfort* perfectly.",
-              name: "Ryan Bennett",
-              role: "Industrial Designer"
-            },
-            {
-              quote: "Minimalist aesthetics done right. The subtle texture of their drop-shoulder tees brings *tactile depth to layering*.",
-              name: "Leah Webb",
-              role: "Fashion Stylist"
-            },
-            {
-              quote: "Clean lines and immaculate construction. These trousers hold their silhouette *through long creative shoots* effortlessly.",
-              name: "Tyler Turner",
-              role: "Photographer"
-            },
-            {
-              quote: "Understated elegance with sharp proportions. JATEM redefined what *high-fashion streetwear* should feel like.",
-              name: "Rachel Ramirez",
-              role: "Visual Artist"
+              quote: "Found the cutiest black and white set and jelly sandals here. Subscribing to the newsletter gave me 15% OFF right away!",
+              name: "Michelle Brooks",
+              role: "Online Customer",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5660_360x.jpg?v=1754507005",
+              imageAlt: "Black and White Set"
             }
           ]}
         />
@@ -241,32 +228,32 @@ export default function HomePage() {
 
       <div id="faq-highlight-rows" data-webild-section="FaqHighlightRows" data-webild-section-id="FaqHighlightRows-1" data-section="faq-highlight-rows">
         <FaqHighlightRows
-          title="Common questions"
-          ariaLabel="Frequently asked questions about JATEM"
+          title="Frequently Asked Questions"
+          ariaLabel="Frequently asked questions about Jatem Boutique"
           items={[
             {
-              title: "How long does global shipping take?",
-              description: "Orders ship worldwide from our warehouse via express courier within 3 to 5 business days."
+              title: "Where is Jatem Boutique located?",
+              description: "We are located at 6240 Coral Ridge Drive Ste #108, Coral Springs, FL 33076. Stop by our retail store or shop online anytime!"
             },
             {
-              title: "What is the return and exchange policy?",
-              description: "Unworn garments with original tags attached can be returned or exchanged within 30 days of delivery."
+              title: "What are your store hours?",
+              description: "Our Coral Springs store is open Monday through Friday 10:00 AM - 8:00 PM, Saturday 10:00 AM - 8:00 PM, and Sunday 11:00 AM - 5:00 PM."
             },
             {
-              title: "How should I care for my garments?",
-              description: "We recommend cold machine washing inside out and flat air drying to preserve garment structure."
+              title: "How can I reach customer support?",
+              description: "You can reach us by phone at 954.755.7375 or email us at jatemboutique@yahoo.com."
             },
             {
-              title: "How do JATEM garments fit?",
-              description: "All items feature a relaxed contemporary fit. Consult exact shoulder and chest measurements provided on each item page."
+              title: "How do I get 15% OFF my first purchase?",
+              description: "Sign up for our newsletter with your email address to get 15% OFF your first online store purchase."
             },
             {
-              title: "What fabrics and materials are used?",
-              description: "We use 100% GOTS-certified organic cotton, recycled polyester blends, and custom Japanese technical fabrics."
+              title: "What items do you carry at Jatem Boutique?",
+              description: "We carry women's casual and evening wear, dresses (including Tiarre Hawaii), tie-dye sets, jelly sandals, footwear, handbags, accessories, and store gift cards."
             },
             {
-              title: "How do I reach customer support?",
-              description: "Reach our support team at care@jatemclothing.com for order inquiries and sizing assistance."
+              title: "Do you host special events and fashion shows?",
+              description: "Yes! We host holiday events and parties featuring Jatem girls fashion shows and food from local restaurants. Follow us on Instagram @JatemFashion for upcoming events."
             }
           ]}
         />
