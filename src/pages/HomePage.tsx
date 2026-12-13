@@ -12,7 +12,42 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
           title="WHAT MAKES YOU UNIQUE?"
+          badgeText="JATEM BOUTIQUE • EXCLUSIVE WOMEN'S COLLECTION"
           description="Jatem Boutique is a women's clothing & accessories store in Coral Springs, FL and online. Discover casual and evening wear, dresses, sets, handbags, and accessories."
+          products={[
+            {
+              title: "Tiarre Hawaii Flower Dress",
+              price: "$89.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+              imageAlt: "Tiarre Hawaii Flower Pattern Dress",
+              href: "/product/tiarre-hawaii-flower-pattern-dress",
+              badge: "BESTSELLER"
+            },
+            {
+              title: "Hombre Tye Dye Mini",
+              price: "$89.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
+              imageAlt: "Hombre Tye Dye Mini Tiarre Hawaii",
+              href: "/product/hombre-tye-dye-mini-tiarre-hawaii",
+              badge: "NEW ARRIVAL"
+            },
+            {
+              title: "Tiarre Hawaii Ombre Dress",
+              price: "$129.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+              imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress",
+              href: "/product/tiarre-hawaii-ombre-pink-white-beige",
+              badge: "POPULAR"
+            },
+            {
+              title: "Jelly Sandals Gold Studs",
+              price: "$29.00",
+              imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=1",
+              imageAlt: "Jelly Sandals Gold Studs",
+              href: "/product/jelly-sandals-black-and-nude",
+              badge: "MUST HAVE"
+            }
+          ]}
           stats={[
             {
               value: "15%",

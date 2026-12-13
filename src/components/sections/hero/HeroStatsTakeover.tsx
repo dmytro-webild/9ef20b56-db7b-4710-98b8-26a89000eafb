@@ -27,12 +27,23 @@ type Button = { text: string; href: string };
 
 type Stat = { value: string; label: string };
 
+export type HeroProductItem = {
+  title: string;
+  price: string;
+  imageSrc: string;
+  imageAlt?: string;
+  href: string;
+  badge?: string;
+};
+
 type HeroStatsTakeoverProps = {
   title: string;
+  badgeText?: string;
   description?: string;
   stats?: Stat[];
   imageSrc: string;
   imageAlt?: string;
+  products?: HeroProductItem[];
   highlight?: { label: string; value?: string; date?: string };
   primaryButton?: Button;
   secondaryButton?: Button;
@@ -43,12 +54,49 @@ type HeroStatsTakeoverProps = {
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+const DEFAULT_PRODUCTS: HeroProductItem[] = [
+  {
+    title: "Tiarre Hawaii Flower Dress",
+    price: "$89.00",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+    imageAlt: "Tiarre Hawaii Flower Pattern Dress",
+    href: "/product/tiarre-hawaii-flower-pattern-dress",
+    badge: "BESTSELLER",
+  },
+  {
+    title: "Hombre Tye Dye Mini",
+    price: "$89.00",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_9287_1512x.jpg?v=1732917849&_wi=1",
+    imageAlt: "Hombre Tye Dye Mini Tiarre Hawaii",
+    href: "/product/hombre-tye-dye-mini-tiarre-hawaii",
+    badge: "NEW ARRIVAL",
+  },
+  {
+    title: "Tiarre Hawaii Ombre Dress",
+    price: "$129.00",
+    imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+    imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress",
+    href: "/product/tiarre-hawaii-ombre-pink-white-beige",
+    badge: "POPULAR",
+  },
+  {
+    title: "Jelly Sandals Gold Studs",
+    price: "$29.00",
+    imageSrc: "https://jatemclothing.com/cdn/shop/products/Jelly_Sandals_Gold_Studs_300x300.jpg?v=1754510694&_wi=1",
+    imageAlt: "Jelly Sandals Gold Studs",
+    href: "/product/jelly-sandals-black-and-nude",
+    badge: "MUST HAVE",
+  },
+];
+
 const HeroStatsTakeover = ({
   title,
+  badgeText = "JATEM BOUTIQUE • FEATURED COLLECTION",
   description,
   stats = [],
   imageSrc,
   imageAlt = "",
+  products = DEFAULT_PRODUCTS,
   highlight,
   primaryButton,
   secondaryButton,
@@ -62,16 +110,30 @@ const HeroStatsTakeover = ({
   const play = loader && !reduce;
   const [loading, setLoading] = useState(play);
   const [left, setLeft] = useState<string | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
   const count = useMotionValue(0);
   const countText = useTransform(count, (v) => pad(Math.round(v)));
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   const base = play ? REVEAL : 0;
   const textAt = play ? TEXT_AT : 0.25;
 
   const locked = loading && play;
+
+  const displayProducts = products.length > 0 ? products : DEFAULT_PRODUCTS;
+
+  // Auto cycle products in 3D deck every 4.5s unless hovered
+  useEffect(() => {
+    if (displayProducts.length <= 1 || isHovered) return;
+    const interval = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % displayProducts.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [displayProducts.length, isHovered]);
 
   useEffect(() => {
     if (!play) return;
@@ -127,25 +189,28 @@ const HeroStatsTakeover = ({
       ref={sectionRef}
       data-surface="deep"
       aria-label={ariaLabel || "Hero section"}
-      className={cn("relative flex min-h-svh flex-col overflow-hidden bg-deep text-white lg:h-svh lg:min-h-[40rem]", className)}
+      className={cn("relative flex min-h-svh flex-col overflow-hidden bg-deep text-foreground py-[var(--section-space)] lg:py-0 lg:h-svh lg:min-h-[46rem]", className)}
     >
-      <motion.div aria-hidden="true" style={reduce ? undefined : ({ y: photoY } as unknown as MotionStyle)} className="absolute inset-0">
+      {/* Background Media with Parallax */}
+      <motion.div aria-hidden="true" style={reduce ? undefined : ({ y: photoY, scale: photoScale } as unknown as MotionStyle)} className="absolute inset-0">
         <motion.div
           initial={reduce ? false : { scale: 1.2 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.3, ease: expoOut, delay: base }}
           className="relative size-full"
         >
-          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.92]" />
+          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.88]" />
         </motion.div>
       </motion.div>
       {imageAlt && <p className="sr-only">{imageAlt}</p>}
 
+      {/* High-Contrast Backdrop Overlays matching theme */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.45)_100%),linear-gradient(0deg,rgb(0_0_0/0.55)_0%,transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,92,77,0.18)_0%,transparent_60%),linear-gradient(180deg,rgba(19,17,17,0.78)_0%,rgba(19,17,17,0.45)_40%,rgba(19,17,17,0.92)_100%)]"
       />
 
+      {/* Vertical grid line overlays */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {LINE_DELAYS.map((delay, i) => (
           <motion.div
@@ -154,52 +219,188 @@ const HeroStatsTakeover = ({
             animate={{ scaleY: 1 }}
             transition={{ duration: 1.1, ease: power3InOut, delay: base + 0.05 + delay / 2 }}
             style={{ left: `${((i + 1) * 100) / 7}%` }}
-            className={cn("absolute inset-y-0 w-px origin-top bg-white/15", (i === 1 || i === 4) && "hidden md:block")}
+            className={cn("absolute inset-y-0 w-px origin-top bg-foreground/10", (i === 1 || i === 4) && "hidden md:block")}
           />
         ))}
       </div>
 
-      <div className="relative mx-auto flex w-[var(--container)] flex-1 flex-col gap-[clamp(1.5rem,4vh,2.5rem)] pb-[clamp(1.5rem,5vh,3rem)] pt-[clamp(5.5rem,14vh,8rem)]">
+      <div className="relative mx-auto flex w-[var(--container)] flex-1 flex-col gap-[clamp(1.5rem,3vh,2.5rem)] pb-[clamp(2rem,4vh,3.5rem)] pt-[clamp(4.5rem,10vh,7rem)] justify-between z-10">
         <div className="flex-1" />
 
-        <div className="relative flex flex-col gap-[2rem] lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 max-w-[42rem] lg:max-w-[44rem] flex-col gap-[1.5rem]">
-            <h1 aria-label={title} className="text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1.05] tracking-tight">
-              <div aria-hidden="true" className="flex flex-wrap gap-x-[0.35em] gap-y-[0.1em]">
-                {title.split(" ").map((word, i) => (
-                  <div key={`${i}-${word}`} className="inline-block overflow-hidden py-[0.2em] -my-[0.2em] align-top">
-                    <motion.div {...rise(textAt + 0.2 + i * 0.06)}>
-                      {word}
-                    </motion.div>
-                  </div>
-                ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left Column: Bold Typography & Content */}
+          <div className="lg:col-span-7 flex flex-col gap-5 text-left">
+            {/* High-Contrast Pill Badge */}
+            {badgeText && (
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: expoOut, delay: textAt }}
+                className="self-start"
+              >
+                <span className="inline-flex items-center gap-2 rounded-full bg-card/90 border border-accent/60 px-3.5 py-1.5 text-xs font-[family-name:var(--font-heading)] uppercase tracking-widest text-accent shadow-[0_0_18px_rgba(255,92,77,0.35)] backdrop-blur-md">
+                  <span className="size-2 rounded-full bg-accent animate-pulse" />
+                  {badgeText}
+                </span>
+              </motion.div>
+            )}
+
+            {/* Bold High-Contrast Title */}
+            <h1 aria-label={title} className="font-[family-name:var(--font-heading)] text-[clamp(2.75rem,7.5vw,5.5rem)] leading-[0.98] tracking-tight uppercase text-foreground drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+              <div aria-hidden="true" className="flex flex-wrap gap-x-[0.3em] gap-y-[0.08em]">
+                {title.split(" ").map((word, i) => {
+                  const isHighlighted = ["UNIQUE", "BOUTIQUE", "WOMEN'S", "DESIGNS", "COLLECTION"].includes(word.toUpperCase());
+                  return (
+                    <div key={`${i}-${word}`} className="inline-block overflow-hidden py-[0.15em] -my-[0.15em] align-top">
+                      <motion.span
+                        {...rise(textAt + 0.15 + i * 0.05)}
+                        className={cn("inline-block", isHighlighted && "text-accent drop-shadow-[0_0_20px_rgba(255,92,77,0.5)]")}
+                      >
+                        {word}
+                      </motion.span>
+                    </div>
+                  );
+                })}
               </div>
             </h1>
+
+            {/* Mobile 3D Product Deck */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, ease: expoOut, delay: textAt + 0.2 }}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="lg:hidden my-2 w-full max-w-sm mx-auto"
+            >
+              <div className="relative aspect-[4/3] w-full [perspective:1000px] flex items-center justify-center">
+                {displayProducts.map((prod, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  const offset = (idx - activeIdx + displayProducts.length) % displayProducts.length;
+
+                  const zIndex = displayProducts.length - offset;
+                  const scale = 1 - offset * 0.08;
+                  const translateY = offset * 12;
+                  const rotateY = offset === 0 ? 0 : offset % 2 === 1 ? 6 : -6;
+                  const opacity = offset > 2 ? 0 : 1 - offset * 0.25;
+
+                  return (
+                    <motion.div
+                      key={prod.title + idx}
+                      onClick={() => setActiveIdx(idx)}
+                      animate={
+                        reduce
+                          ? { opacity }
+                          : isCurrent
+                          ? {
+                              y: [translateY, translateY - 6, translateY],
+                              rotateZ: [-1, 1, -1],
+                              scale: 1,
+                              opacity: 1,
+                              rotateY: 0,
+                            }
+                          : {
+                              y: translateY,
+                              scale,
+                              opacity,
+                              rotateY,
+                            }
+                      }
+                      transition={
+                        isCurrent && !reduce
+                          ? {
+                              y: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
+                              rotateZ: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
+                              opacity: { duration: 0.4 },
+                              scale: { duration: 0.4 },
+                            }
+                          : { duration: 0.5, ease: expoOut }
+                      }
+                      style={{ zIndex }}
+                      className="absolute inset-0 cursor-pointer rounded-[var(--radius-card)] border border-border bg-card/90 backdrop-blur-md p-3 shadow-[0_16px_36px_rgba(0,0,0,0.6)] group transition-all"
+                    >
+                      <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)-2px)] bg-black/40">
+                        <Media src={prod.imageSrc} alt={prod.imageAlt || prod.title} className="size-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+                        {/* Card Top Badges */}
+                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                          {prod.badge && (
+                            <span className="rounded-[var(--radius-button)] bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground uppercase tracking-wider shadow-md">
+                              {prod.badge}
+                            </span>
+                          )}
+                          <span className="ml-auto rounded-[var(--radius-button)] bg-card/90 border border-border px-2 py-0.5 text-xs font-[family-name:var(--font-heading)] text-foreground shadow-md">
+                            {prod.price}
+                          </span>
+                        </div>
+
+                        {/* Card Bottom Details */}
+                        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-[family-name:var(--font-heading)] text-base uppercase text-foreground truncate drop-shadow-md">
+                              {prod.title}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground font-sans">Tap to view collection</p>
+                          </div>
+                          <a
+                            href={prod.href}
+                            className="shrink-0 rounded-[var(--radius-button)] bg-accent px-3 py-1.5 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-colors shadow-lg"
+                          >
+                            Shop →
+                          </a>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Mobile Carousel Indicators */}
+              <div className="mt-3 flex items-center justify-center gap-2">
+                {displayProducts.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`View product ${i + 1}`}
+                    className={cn(
+                      "h-2 rounded-full transition-all duration-300",
+                      i === activeIdx ? "w-7 bg-accent shadow-[0_0_10px_rgba(255,92,77,0.6)]" : "w-2 bg-foreground/40 hover:bg-foreground/70"
+                    )}
+                  />
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Description Paragraph with Glass Card */}
             {description && (
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.3 }}
+                className="rounded-[var(--radius-card)] bg-card/60 lg:bg-transparent border border-border lg:border-none p-4 lg:p-0 backdrop-blur-md lg:backdrop-blur-none shadow-xl lg:shadow-none"
               >
-                <p className="text-[length:var(--text-body)] md:text-[clamp(1.05rem,0.95rem+0.35vw,1.25rem)] leading-[1.6] text-white/90 text-left text-pretty font-normal">
+                <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-foreground/95 text-left font-sans font-medium text-pretty drop-shadow-md">
                   {description}
                 </p>
               </motion.div>
             )}
+
+            {/* Action Buttons */}
             {hasButtons && (
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: "1rem" }}
                 animate={{ opacity: 1, y: "0rem" }}
                 transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.4 }}
-                className="flex flex-wrap gap-[0.75rem]"
+                className="flex flex-wrap gap-3 pt-1"
               >
                 {primaryButton && (
-                  <a href={primaryButton.href} className="btn-primary group">
+                  <a href={primaryButton.href} className="btn-primary group shadow-[0_0_20px_rgba(255,92,77,0.35)] hover:shadow-[0_0_28px_rgba(255,92,77,0.55)] transition-shadow">
                     <NickhoRollLabel text={primaryButton.text} />
                   </a>
                 )}
                 {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary group">
+                  <a href={secondaryButton.href} className="btn-secondary group backdrop-blur-md border border-border bg-card/60 hover:bg-card">
                     <NickhoRollLabel text={secondaryButton.text} />
                   </a>
                 )}
@@ -207,20 +408,161 @@ const HeroStatsTakeover = ({
             )}
           </div>
 
+          {/* Right Column (Desktop): Interactive 3D Motion Deck */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, ease: expoOut, delay: textAt + 0.2 }}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="relative w-full max-w-md ml-auto"
+            >
+              {/* Header Label */}
+              <div className="mb-3 flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground font-[family-name:var(--font-heading)]">
+                <span>Featured Collection</span>
+                <span className="text-accent">{activeIdx + 1} / {displayProducts.length}</span>
+              </div>
+
+              {/* 3D Stack Container */}
+              <div className="relative aspect-[4/5] w-full [perspective:1200px]">
+                {displayProducts.map((prod, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  const offset = (idx - activeIdx + displayProducts.length) % displayProducts.length;
+
+                  const zIndex = displayProducts.length - offset;
+                  const scale = 1 - offset * 0.07;
+                  const translateY = offset * 18;
+                  const translateX = offset * 14;
+                  const rotateY = offset === 0 ? 0 : offset % 2 === 1 ? -8 : 8;
+                  const opacity = offset > 2 ? 0 : 1 - offset * 0.2;
+
+                  return (
+                    <motion.div
+                      key={prod.title + idx}
+                      onClick={() => setActiveIdx(idx)}
+                      animate={
+                        reduce
+                          ? { opacity }
+                          : isCurrent
+                          ? {
+                              y: [translateY, translateY - 10, translateY],
+                              rotateZ: [-1.2, 1.2, -1.2],
+                              scale: 1,
+                              opacity: 1,
+                              rotateY: 0,
+                              x: 0,
+                            }
+                          : {
+                              y: translateY,
+                              x: translateX,
+                              scale,
+                              opacity,
+                              rotateY,
+                            }
+                      }
+                      transition={
+                        isCurrent && !reduce
+                          ? {
+                              y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                              rotateZ: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                              opacity: { duration: 0.5 },
+                              scale: { duration: 0.5 },
+                            }
+                          : { duration: 0.6, ease: expoOut }
+                      }
+                      style={{ zIndex }}
+                      className="absolute inset-0 cursor-pointer rounded-[var(--radius-card)] border border-border bg-card/90 backdrop-blur-lg p-4 shadow-[0_24px_48px_rgba(0,0,0,0.7)] group hover:border-accent/60 transition-colors"
+                    >
+                      <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-card)-2px)] bg-black/40">
+                        <Media src={prod.imageSrc} alt={prod.imageAlt || prod.title} className="size-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent" />
+
+                        {/* Top Badges */}
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                          {prod.badge && (
+                            <span className="rounded-[var(--radius-button)] bg-accent px-2.5 py-1 text-xs font-bold text-accent-foreground uppercase tracking-wider shadow-lg">
+                              {prod.badge}
+                            </span>
+                          )}
+                          <span className="ml-auto rounded-[var(--radius-button)] bg-card/90 border border-border px-2.5 py-1 text-sm font-[family-name:var(--font-heading)] text-foreground shadow-lg">
+                            {prod.price}
+                          </span>
+                        </div>
+
+                        {/* Bottom Overlay Details */}
+                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <p className="font-[family-name:var(--font-heading)] text-xl uppercase text-foreground drop-shadow-md truncate">
+                              {prod.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground font-sans mt-0.5">Click card to switch item</p>
+                          </div>
+                          <a
+                            href={prod.href}
+                            className="shrink-0 rounded-[var(--radius-button)] bg-accent px-4 py-2 text-xs font-bold text-accent-foreground hover:bg-accent/90 transition-all shadow-xl hover:scale-105"
+                          >
+                            Explore →
+                          </a>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Dots Navigation */}
+              <div className="mt-4 flex items-center justify-between">
+                <div className="flex gap-2">
+                  {displayProducts.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveIdx(i)}
+                      aria-label={`View product ${i + 1}`}
+                      className={cn(
+                        "h-2.5 rounded-full transition-all duration-300",
+                        i === activeIdx ? "w-8 bg-accent shadow-[0_0_12px_rgba(255,92,77,0.7)]" : "w-2.5 bg-foreground/40 hover:bg-foreground/70"
+                      )}
+                    />
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setActiveIdx((prev) => (prev - 1 + displayProducts.length) % displayProducts.length)}
+                    className="size-8 rounded-full border border-border bg-card/80 text-foreground flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
+                    aria-label="Previous product"
+                  >
+                    ←
+                  </button>
+                  <button
+                    onClick={() => setActiveIdx((prev) => (prev + 1) % displayProducts.length)}
+                    className="size-8 rounded-full border border-border bg-card/80 text-foreground flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
+                    aria-label="Next product"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom Bar: Stats & Highlight Countdowns */}
+        <div className="pt-4 border-t border-border grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           {shown.length > 0 && (
-            <ul className="grid shrink-0 grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] lg:text-right">
+            <ul className="md:col-span-8 grid grid-cols-3 gap-3">
               {shown.map((stat, i) => (
-                <li key={`${i}-${stat.label}`} className="flex min-w-0 flex-col lg:items-end">
+                <li key={`${i}-${stat.label}`} className="flex min-w-0 flex-col rounded-[var(--radius-card)] bg-card/80 border border-border p-3 backdrop-blur-md shadow-lg">
                   <NickhoOdometer
                     value={stat.value}
                     delay={textAt + i * 0.12}
                     duration={1.2}
                     ease={power3Out}
                     stagger={0.07}
-                    className="font-[family-name:var(--font-heading)] text-[clamp(2rem,1.2rem+2.6vw,4rem)] uppercase"
+                    className="font-[family-name:var(--font-heading)] text-[clamp(1.5rem,1rem+2vw,3rem)] uppercase text-accent drop-shadow-md"
                   />
                   <div className="overflow-hidden">
-                    <motion.p {...rise(textAt + 0.15 + i * 0.12)} className="text-[length:var(--text-small)] leading-[1.4] text-white/80">
+                    <motion.p {...rise(textAt + 0.15 + i * 0.12)} className="text-xs leading-[1.3] text-foreground/90 font-medium">
                       {stat.label}
                     </motion.p>
                   </div>
@@ -230,17 +572,17 @@ const HeroStatsTakeover = ({
           )}
 
           {highlight && (left || highlight.value) && (
-            <div className="flex shrink-0 flex-col lg:items-end lg:text-right">
+            <div className="md:col-span-4 flex flex-col md:items-end md:text-right rounded-[var(--radius-card)] bg-card/80 border border-accent/40 p-3 backdrop-blur-md shadow-lg">
               <div className="overflow-hidden">
-                <motion.p {...rise(textAt + 0.4)} className="text-[length:var(--text-small)] leading-[1.4] text-white/80">
+                <motion.p {...rise(textAt + 0.4)} className="text-xs leading-[1.3] text-muted-foreground uppercase font-sans">
                   {highlight.label}
                 </motion.p>
               </div>
               {left ? (
-                <NickhoOdometer value={left} delay={0} duration={1} ease={power3Out} stagger={0.02} className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase" />
+                <NickhoOdometer value={left} delay={0} duration={1} ease={power3Out} stagger={0.02} className="font-[family-name:var(--font-heading)] text-xl uppercase text-accent" />
               ) : (
                 <div className="overflow-hidden">
-                  <motion.p {...rise(textAt + 0.45)} className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase leading-[1.1]">
+                  <motion.p {...rise(textAt + 0.45)} className="whitespace-nowrap font-[family-name:var(--font-heading)] text-xl uppercase text-accent leading-[1.1]">
                     {highlight.value}
                   </motion.p>
                 </div>
@@ -250,6 +592,7 @@ const HeroStatsTakeover = ({
         </div>
       </div>
 
+      {/* Screen Load Animation */}
       {loading && play && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[63] overflow-hidden">
           <motion.div
