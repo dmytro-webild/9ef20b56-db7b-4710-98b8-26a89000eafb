@@ -1,5 +1,5 @@
-import { Fragment, useRef, useState } from "react";
-import { motion, type MotionStyle, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Fragment, useRef } from "react";
+import { motion, type MotionStyle, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -25,11 +25,8 @@ const StatementHighlightQuote = ({ parts, photos = [], author, ariaLabel, classN
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const inView = useInView(titleRef, { once: true, margin: "0px 0px -15% 0px" });
-  const [lit, setLit] = useState(false);
 
   const { scrollYProgress } = useScroll({ target: blockRef, offset: ["start end", "end start"] });
-  const { scrollYProgress: centre } = useScroll({ target: blockRef, offset: ["start center", "end center"] });
-  useMotionValueEvent(centre, "change", (value) => setLit(value > 0.25));
 
   const leftTop = useTransform(scrollYProgress, [0, 1], ["-8%", "36%"]);
   const rightTop = useTransform(scrollYProgress, [0, 1], ["104%", "60%"]);
@@ -44,7 +41,6 @@ const StatementHighlightQuote = ({ parts, photos = [], author, ariaLabel, classN
   let globalIndex = 0;
 
   const shown = reduce || inView;
-  const coloured = lit || Boolean(reduce);
   const step = Math.min(0.04, 0.9 / Math.max(totalGroups, 1));
   const [left, right] = photos;
 
@@ -108,10 +104,7 @@ const StatementHighlightQuote = ({ parts, photos = [], author, ariaLabel, classN
               alt={left.imageAlt ?? ""}
               loading="lazy"
               decoding="async"
-              className={cn(
-                "aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover transition-[filter] duration-[600ms] ease-[var(--ease-out)]",
-                coloured ? "saturate-100" : "saturate-0",
-              )}
+              className="aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover"
             />
           </motion.div>
         )}
@@ -125,10 +118,7 @@ const StatementHighlightQuote = ({ parts, photos = [], author, ariaLabel, classN
               alt={right.imageAlt ?? ""}
               loading="lazy"
               decoding="async"
-              className={cn(
-                "aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover transition-[filter] duration-[600ms] ease-[var(--ease-out)]",
-                coloured ? "saturate-100" : "saturate-0",
-              )}
+              className="aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover"
             />
           </motion.div>
         )}
@@ -141,10 +131,7 @@ const StatementHighlightQuote = ({ parts, photos = [], author, ariaLabel, classN
                 alt={photo.imageAlt ?? ""}
                 loading="lazy"
                 decoding="async"
-                className={cn(
-                  "aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover transition-[filter] duration-[600ms] ease-[var(--ease-out)]",
-                  coloured ? "saturate-100" : "saturate-0",
-                )}
+                className="aspect-[3/2] w-full rounded-[var(--radius-image)] object-cover"
               />
             ))}
           </div>

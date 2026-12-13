@@ -22,7 +22,6 @@ const REVEAL = WIPE + WIPE_DUR * 0.45;
 const TEXT_AT = 1.75;
 const DONE_AT = 2.2;
 const LINE_DELAYS = [0.18, 0.06, 0.3, 0, 0.24, 0.12];
-const FADE_MS = 800;
 
 type Button = { text: string; href: string };
 
@@ -58,7 +57,6 @@ const HeroStatsTakeover = ({
   className,
 }: HeroStatsTakeoverProps) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const colourRef = useRef<HTMLImageElement>(null);
   const reduce = Boolean(useReducedMotion());
   const lenis = useLenis();
   const play = loader && !reduce;
@@ -115,50 +113,6 @@ const HeroStatsTakeover = ({
     return () => window.clearInterval(id);
   }, [highlight?.date]);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const layer = colourRef.current;
-    if (!section || !layer || reduce) return;
-    const query = window.matchMedia("(hover: hover) and (min-width: 880px)");
-    let points: { x: number; y: number; t: number }[] = [];
-    let frame = 0;
-    const empty = "linear-gradient(transparent, transparent)";
-    const paint = () => {
-      const now = performance.now();
-      points = points.filter((p) => now - p.t < FADE_MS);
-      const mask = points.length
-        ? points
-            .map((p) => {
-              const a = Math.round((1 - (now - p.t) / FADE_MS) * 100);
-              return `radial-gradient(circle var(--brush) at ${p.x}px ${p.y}px, color-mix(in srgb, black ${a}%, transparent) 0%, transparent 100%)`;
-            })
-            .join(", ")
-        : empty;
-      layer.style.maskImage = mask;
-      layer.style.webkitMaskImage = mask;
-      frame = points.length ? requestAnimationFrame(paint) : 0;
-    };
-    const onMove = (event: PointerEvent) => {
-      if (!query.matches || event.pointerType !== "mouse") return;
-      const rect = layer.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const last = points[points.length - 1];
-      const now = performance.now();
-      if (last && Math.hypot(last.x - x, last.y - y) < 24 && now - last.t < 60) return;
-      points.push({ x, y, t: now });
-      if (points.length > 16) points.shift();
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    layer.style.maskImage = empty;
-    layer.style.webkitMaskImage = empty;
-    section.addEventListener("pointermove", onMove);
-    return () => {
-      section.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(frame);
-    };
-  }, [reduce]);
-
   const rise = (delay: number) => ({
     initial: reduce ? false : { y: "110%" },
     animate: { y: "0%" },
@@ -180,10 +134,9 @@ const HeroStatsTakeover = ({
           initial={reduce ? false : { scale: 1.2 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.3, ease: expoOut, delay: base }}
-          className="relative size-full [--brush:clamp(9rem,15vw,15rem)]"
+          className="relative size-full"
         >
-          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.92] lg:grayscale" />
-          <Media ref={colourRef} src={imageSrc} alt="" decoding="async" className="absolute inset-0 hidden size-full object-cover lg:block" />
+          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.92]" />
         </motion.div>
       </motion.div>
       {imageAlt && <p className="sr-only">{imageAlt}</p>}
