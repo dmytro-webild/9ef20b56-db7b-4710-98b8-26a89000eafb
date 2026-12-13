@@ -18,7 +18,7 @@ export default function HomePage() {
             {
               title: "Tiarre Hawaii Flower Dress",
               price: "$89.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163&_wi=2",
               imageAlt: "Tiarre Hawaii Flower Pattern Dress",
               href: "/product/tiarre-hawaii-flower-pattern-dress",
               badge: "BESTSELLER"
@@ -34,7 +34,7 @@ export default function HomePage() {
             {
               title: "Tiarre Hawaii Ombre Dress",
               price: "$129.00",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401&_wi=2",
               imageAlt: "Tiarre Hawaii Ombre Pink White Beige Dress",
               href: "/product/tiarre-hawaii-ombre-pink-white-beige",
               badge: "POPULAR"
@@ -294,14 +294,14 @@ export default function HomePage() {
               quote: "Jatem Boutique is my absolute favorite store in Coral Springs! The team styled me for a wedding and I got so many compliments.",
               name: "Sarah Jenkins",
               role: "Coral Springs Shopper",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5673_360x.jpg?v=1754510163&_wi=3",
               imageAlt: "Tiarre Hawaii Flower Dress"
             },
             {
               quote: "I love the warm and homey atmosphere at Jatem. Their Tiarre Hawaii dresses are so lightweight, flattering, and beautiful!",
               name: "Elena Martinez",
               role: "Verified Buyer",
-              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401",
+              imageSrc: "https://jatemclothing.com/cdn/shop/files/IMG_5667_360x.jpg?v=1754506401&_wi=3",
               imageAlt: "Tiarre Hawaii Ombre Dress"
             },
             {
